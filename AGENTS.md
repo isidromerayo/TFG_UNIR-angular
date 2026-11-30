@@ -172,3 +172,11 @@ commit**. It enforces Conventional Commits and adds the required trailer
   objectives, file changes, verification steps, design decisions, and status
   (planned / in progress / done).
 - Confirm explicit approval before executing a plan; afterwards record the outcome and update status.
+
+## SCA (Syft + Grype)
+
+- `./scripts/security-check.sh` ejecuta Syft y Grype además del resto de comprobaciones.
+- Workflow `sca.yml`: SBOM CycloneDX + Grype (`CRITICAL`/`HIGH` con parche bloquean) y cron diario de la imagen publicada.
+- Versiones en `.sca-tools.env`; imágenes base fijadas por digest y renovadas por Dependabot (`docker`).
+- Excepciones en `.grype.yaml`, siempre registradas en `docs/security/accepted-advisories.md`.
+- Detalle: `docs/security/sca-tooling.md`.
