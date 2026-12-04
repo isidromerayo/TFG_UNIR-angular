@@ -95,7 +95,7 @@ aun así operaba); desde 2026-10-31 el repo está en el combo soportado 5+9.
    en `package.json` no deben verse afectados.
 3. **Verificar ejecutando `pnpm run a11y` contra dev server + backend** antes de fusionar: el verde
    de CI no prueba nada de pa11y.
-4. Comprobar engines de Node contra `setup-node` en los workflows (aquí `node-version: 22.22.3`;
+4. Comprobar engines de Node contra `setup-node` en los workflows (aquí `node-version: 24.23.0`;
    ≥ 22.13 obligatorio).
 5. Revisar el grafo post-bump: `pnpm audit --prod` (gate) + `pnpm security` +
    `docs/security/accepted-advisories.md` si alguna ruta de advisory pasa por el árbol de pa11y.
