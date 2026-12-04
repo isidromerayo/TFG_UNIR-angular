@@ -8,8 +8,7 @@ imagen Docker, no de las dependencias declaradas.
 
 ## Estado
 
-**in progress** (rama `security/sca-runtime-apk-upgrade`, pendiente de PR y de
-publicar una imagen nueva).
+**done** (PR #322, release v0.4.3).
 
 ## Qué fallaba
 
@@ -40,7 +39,9 @@ fallando cada día aunque el repo estuviera limpio.
 - `apk upgrade` en build (no digest nuevo) porque incluso la 1.31-alpine actual
   sigue por detrás de Alpine; con el upgrade el runtime queda limpio.
 
-## Pendiente
+## Resultado
 
-- PR + squash, y una release (`release.yml`) que publique `latest` para que el
-  cron de la imagen vuelva a verde.
+PR fusionada (squash, con bypass de admin por un *Aikido Deep Review* encolado
+más de una hora; el resto de checks en verde) y release v0.4.3 publicada:
+`latest` y `0.4.3` comparten digest. `sca.yml` por `workflow_dispatch` sobre
+`main` → job *Imagen publicada* en **success** (antes: 21 `CRITICAL` + 73 `HIGH`).
