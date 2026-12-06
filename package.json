@@ -130,9 +130,10 @@
       "tmp": ">=0.2.7",
       "@modelcontextprotocol/sdk": ">=1.32.0",
       "zod": ">=4.6.6",
-      "nyc>glob": ">=14.0.2",
-      "test-exclude>glob": ">=14.0.2",
-      "rimraf@6>glob": ">=14.0.2",
+      "nyc>glob": "^14.0.6",
+      "test-exclude>glob": "^14.0.6",
+      "rimraf@6>glob": "^14.0.6",
+      "globby": "^11.1.0",
       "karma>minimatch": "^3.0.4"
     },
     "onlyBuiltDependencies": [
