@@ -111,6 +111,13 @@ Full rules: `.agents/best-practices.md`. Accessibility (WCAG AA / AXE) is requir
   accepted-list in `.github/workflows/security.yml`. After the 2026-10-15 batch (overrides +
   `@angular/cli`/`@angular-devkit/build-angular` 21.2.27 + `pa11y-ci` 5), `pnpm audit` reports 0 vulnerabilities (the withdrawn `braces` advisory no longer applies).
   `extract-zip` no longer exists in the tree (`pa11y-ci@5` → puppeteer 25 → `@puppeteer/browsers` 3.x).
+- **`glob` advisory (GHSA 2026-12, fix `>=14.0.6`)**: the fixable tree paths are forced to `^14.0.6`
+  via `pnpm.overrides` (`nyc>glob`, `test-exclude>glob`, `rimraf@6>glob`) and `globby` is bumped to
+  `^11.1.0` (fast-glob based, same override as React). **Not fixable**: `karma>glob` — `karma@6.4.4`
+  (deprecated, final version) requires the glob 7 sync API (`new Glob(p, {sync:true})` + `.found` /
+  `.statCache`, removed in glob ≥10), so those dev-only paths stay on `glob@7.2.3` and remain as the
+  only `pnpm audit` finding. Fix requires migrating `ng test` off karma (vitest). `pnpm audit --prod`
+  stays clean.
   The `a11y.yml` workflow (weekly + dispatch, informational, artifact `a11y-reports`) audits the app
   with backend + the project's postgres image in containers (PoC: DB starts empty until a seeded DB
   image is published; full audits with real data are local); it is NOT a merge gate.
