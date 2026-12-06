@@ -59,8 +59,8 @@ overrides:
   tmp: '>=0.2.7'
   '@modelcontextprotocol/sdk': '>=1.32.0'
   zod: '>=4.6.6'
-  nyc>glob: ^14.0.6
   test-exclude>glob: ^14.0.6
+  glob@>=13 <14.0.6: ^14.0.6
   rimraf@6>glob: ^14.0.6
   globby: ^11.1.0
   karma>minimatch: ^3.0.4
@@ -8934,7 +8934,7 @@ snapshots:
       find-up: 4.1.0
       foreground-child: 3.3.1
       get-package-type: 0.1.0
-      glob: 14.0.7
+      glob: 7.2.3
       istanbul-lib-coverage: 3.2.2
       istanbul-lib-hook: 3.0.0
       istanbul-lib-instrument: 6.0.3
