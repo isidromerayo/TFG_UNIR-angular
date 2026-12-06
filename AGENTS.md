@@ -67,6 +67,7 @@ There is no `typecheck`/`format` script; `pnpm run build` is the gate.
 - Auth: JWT kept in `localStorage` under keys `token`, `usuario`, `isLoggedIn` (see `constants.ts`,
   `AuthService`). Services use `HttpClient` + RxJS; user-facing errors go through SweetAlert2
   (`sweetalert2` is listed in `allowedCommonJsDependencies` in `angular.json`).
+- `sweetalert2` is aligned across the three frontend applications (vue3, react, angular) with caret range (`^`) in all three `package.json` files — bump it in all three repos in the same iteration, do not update it unilaterally in this repo.
 - Imports are written as `src/app/...` (tsconfig has `baseUrl: ./` and **no path aliases**).
 - Coverage excludes `src/app/model/**` and `src/app/utils/constants.ts` by design
   (`angular.json` `codeCoverageExclude` + `sonar-project.properties` + `.nycrc.json`). Do not add
