@@ -8,7 +8,7 @@ import { API_URL } from '../utils/constants';
 })
 export class HomeService {
 
-  limite_portada: number = 5;
+  limite_portada = 5;
 
   constructor(private readonly http: HttpClient) { }
 
@@ -27,7 +27,7 @@ export class HomeService {
   getCategoriasPortada():Observable<any> {
     return this.http.get<any>(`${API_URL}/categorias?sort=nombre&size=${this.limite_portada}`).pipe(map(res => res._embedded.categorias))
   }
-  
+
   getValoracionPorId(id:number):Observable<any> {
     return this.http.get<any>(`${API_URL}/valoraciones/${id}`).pipe(map(res => res))
   }

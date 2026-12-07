@@ -60,7 +60,7 @@ describe('HomeService', () => {
     it('should fetch highlighted courses from API', (done) => {
       service.getCursosDestacadosPortada().subscribe((cursos) => {
         expect(cursos).toEqual(mockCursos);
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+
         expect(cursos).toHaveSize(3);
         done();
       });
@@ -98,7 +98,7 @@ describe('HomeService', () => {
     it('should fetch course opinions from API', (done) => {
       service.getOpinionesCursosPortada().subscribe((valoraciones) => {
         expect(valoraciones).toEqual(mockValoraciones);
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+
         expect(valoraciones).toHaveSize(3);
         done();
       });
@@ -136,7 +136,7 @@ describe('HomeService', () => {
     it('should fetch latest updated courses from API', (done) => {
       service.getCursosUltimasPortada().subscribe((cursos) => {
         expect(cursos).toEqual(mockCursos);
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+
         expect(cursos).toHaveSize(3);
         done();
       });
@@ -174,7 +174,7 @@ describe('HomeService', () => {
     it('should fetch categories with limit from API', (done) => {
       service.getCategoriasPortada().subscribe((categorias) => {
         expect(categorias).toEqual(mockCategorias);
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+
         expect(categorias).toHaveSize(5);
         done();
       });

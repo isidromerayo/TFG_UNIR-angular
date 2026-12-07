@@ -8,7 +8,7 @@ import { CategoriaService } from 'src/app/services/categoria.service';
     templateUrl: './categorias.component.html',
     styleUrls: ['./categorias.component.css'],
     standalone: true,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
+
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [CommonModule, RouterModule]
 })
@@ -18,7 +18,7 @@ export class CategoriasComponent {
 
   constructor(public servicio: CategoriaService){
     servicio.getAllCategorias().subscribe({
-      next: (respuesta): void => { 
+      next: (respuesta): void => {
         this.categorias = respuesta;
     },
     error: (err) => { console.error(err)  }

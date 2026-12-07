@@ -70,7 +70,7 @@ describe('CarritoService', () => {
 
       service.myCart$.subscribe((cart) => {
         if (cart.length > 0) {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+
           expect(cart).toHaveSize(1);
           done();
         }
@@ -82,7 +82,7 @@ describe('CarritoService', () => {
     it('should remove curso from cart', (done) => {
       service.addCurso(mockCurso1);
       service.addCurso(mockCurso2);
-      
+
       service.deleteCurso(1);
 
       service.myCart$.subscribe((cart) => {
@@ -96,12 +96,12 @@ describe('CarritoService', () => {
 
     it('should handle deleting non-existent curso', (done) => {
       service.addCurso(mockCurso1);
-      
+
       service.deleteCurso(999);
 
       service.myCart$.subscribe((cart) => {
         if (cart.length > 0) {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+
           expect(cart).toHaveSize(1);
           done();
         }
@@ -162,7 +162,7 @@ describe('CarritoService', () => {
     it('should clear all items from cart', (done) => {
       service.addCurso(mockCurso1);
       service.addCurso(mockCurso2);
-      
+
       service.clean();
 
       service.myCart$.subscribe((cart) => {
