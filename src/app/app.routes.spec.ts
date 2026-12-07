@@ -44,7 +44,7 @@ describe('app.routes', () => {
   });
 
   it('resolves every lazy component of the route table', async () => {
-    const expected: Array<[string, Type<unknown>]> = [
+    const expected: [string, Type<unknown>][] = [
       ['home', HomeComponent],
       ['registro', RegistroComponent],
       ['categorias', CategoriasComponent],
