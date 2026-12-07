@@ -4,17 +4,17 @@ This is one of several implementations of the same TFG app. Siblings live in the
 (`../TFG_UNIR-backend`, `-react`, `-vue3`, `-monorepo`); cross-project conventions are in
 `../AGENTS.md`. Root-level docs live here (`DOCS_INDEX.md` indexes them; plans in `docs/plans/`).
 
-## Stack & tooling (verified 2026-09-12)
+## Stack & tooling (verified 2026-12-07)
 
-- Angular **22.2.4** + TypeScript 6.0.3; Karma/Jasmine (181 unit tests) + Cypress 16.2.1 for E2E.
+- Angular **22.2.4** + TypeScript 6.0.3; Karma/Jasmine (213 unit tests) + Cypress 16.2.1 for E2E.
 - **pnpm only, never npm.** CI runs pnpm 10 / Node 24.x.
 - ESLint 9 flat config (`eslint.config.js`, angular-eslint 22), **type-aware** since 2026-11-22
   (`recommendedTypeChecked` + `projectService`): `pnpm run lint` runs `eslint .` over the whole
   repo — including `cypress/**` and templates — so type-level findings match Codacy without
   pushing. Unsafe-* / `any` / modernization rules (`prefer-inject`, `prefer-control-flow`) are
   `warn` in app code (legacy policy above) and off in specs/cypress. No Prettier is installed.
-- SonarCloud gate: coverage ≥ 80%, branches ≥ 80%. Current: 96.98% lines / 100% branches
-  (181 tests, measured 2026-09-12).
+- SonarCloud gate: coverage ≥ 80%, branches ≥ 80%. Current: 96.83% lines / 95.16% branches
+  (213 tests, measured 2026-12-07).
 
 ## Commands
 
