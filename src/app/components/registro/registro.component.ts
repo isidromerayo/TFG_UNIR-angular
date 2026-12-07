@@ -12,7 +12,7 @@ import Swal from 'sweetalert2';
     templateUrl: './registro.component.html',
     styleUrls: ['./registro.component.css'],
     standalone: true,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
+
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [CommonModule, RouterModule, FormsModule]
 })
@@ -24,8 +24,8 @@ export class RegistroComponent {
   readonly passwordMaxLength = 72;
 
   usuario: Usuario = {} as Usuario;
-  submitted: boolean = false;
-  message_process: string = "";
+  submitted = false;
+  message_process = "";
 
   constructor(public servicio: UsuarioService, private readonly route: ActivatedRoute, private readonly router: Router) {
   }
@@ -48,8 +48,8 @@ export class RegistroComponent {
     this.submitted = true;
 
     this.servicio.crear(this.usuario).subscribe({
-      next: (respuesta: any): void => {
-        void Swal.fire('Alta', 'Se ha registrado su usuario correctamente, recibirá un correo para confirmar el alta');                      
+      next: (_respuesta: any): void => {
+        void Swal.fire('Alta', 'Se ha registrado su usuario correctamente, recibirá un correo para confirmar el alta');
         formulario.form.reset();
         void this.router.navigate(["/acceso"])
       }, error: (err: ApiError) => {

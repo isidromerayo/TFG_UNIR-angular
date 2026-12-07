@@ -9,13 +9,13 @@ import { SliderComponent } from '../slider/slider.component';
     templateUrl: './home.component.html',
     styleUrls: ['./home.component.css'],
     standalone: true,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
+
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [CommonModule, RouterModule, SliderComponent]
 })
 
 export class HomeComponent {
-    home:boolean=true;
+    home=true;
     cursos:any[] = [];
     opiniones:any[] = [];
     actualizaciones:any[] = [];
@@ -26,11 +26,11 @@ export class HomeComponent {
       }})
       servicio.getOpinionesCursosPortada().subscribe({next: (respuesta): void => {
         this.opiniones=respuesta
-      }, error: (err) => {
+      }, error: (_err) => {
         console.error("getOpinionesCursosPortada")
       }})
       servicio.getCursosUltimasPortada().subscribe({
-        next: (respuesta): void => { 
+        next: (respuesta): void => {
             this.actualizaciones = respuesta;
         },
         error: (err) => { console.error(err)  },

@@ -8,14 +8,14 @@ import { CursoService } from 'src/app/services/curso.service';
     templateUrl: './busqueda.component.html',
     styleUrls: ['./busqueda.component.css'],
     standalone: true,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
+
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [CommonModule, RouterModule]
 })
 export class BusquedaComponent implements OnInit {
 
   cursos: any[] = [];
-  query_string: string = '';
+  query_string = '';
 
   constructor(private readonly service: CursoService, private readonly _route: ActivatedRoute, private readonly _router: Router) {
   }

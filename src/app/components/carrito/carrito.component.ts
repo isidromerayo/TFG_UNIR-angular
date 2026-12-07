@@ -10,7 +10,7 @@ import Swal from 'sweetalert2';
     templateUrl: './carrito.component.html',
     styleUrls: ['./carrito.component.css'],
     standalone: true,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
+
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [CommonModule, RouterModule]
 })
@@ -20,7 +20,7 @@ export class CarritoComponent {
 
   constructor(public carrito: CarritoService,private readonly servicioLogin:AuthService, private readonly route: ActivatedRoute, private readonly router: Router){
   }
-  
+
   emptyCarritoCursos():boolean {
     return this.carrito.isEmpty()
   }
@@ -52,13 +52,13 @@ export class CarritoComponent {
               });
             });
           }
-        }).catch((error) => {
+        }).catch((_error) => {
           // Error handling - silently fail
         });
       } else {
         void Swal.fire('Compra','El carrito está vacío');
       }
-    } 
+    }
     else {
       void Swal.fire('Compra','Debe estar logeado para realizar la compra');
       void this.router.navigate(["/acceso"])

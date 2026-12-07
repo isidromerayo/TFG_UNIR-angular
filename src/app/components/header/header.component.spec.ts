@@ -11,7 +11,6 @@ import { AuthService } from 'src/app/services/auth.service';
 describe('HeaderComponent', () => {
   let component: HeaderComponent;
   let fixture: ComponentFixture<HeaderComponent>;
-  let homeService: jasmine.SpyObj<HomeService>;
   let authService: jasmine.SpyObj<AuthService>;
   let router: jasmine.SpyObj<Router>;
 
@@ -24,7 +23,6 @@ describe('HeaderComponent', () => {
   beforeEach(async () => {
     const homeServiceSpy = jasmine.createSpyObj('HomeService', ['getCategoriasPortada']);
     const authServiceSpy = jasmine.createSpyObj('AuthService', ['logout']);
-    const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
 
     homeServiceSpy.getCategoriasPortada.and.returnValue(of(mockCategorias));
 
@@ -38,7 +36,6 @@ describe('HeaderComponent', () => {
       ]
     }).compileComponents();
 
-    homeService = TestBed.inject(HomeService) as jasmine.SpyObj<HomeService>;
     authService = TestBed.inject(AuthService) as jasmine.SpyObj<AuthService>;
     router = TestBed.inject(Router) as any;
     spyOn(router, 'navigate');

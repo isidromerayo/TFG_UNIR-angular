@@ -13,7 +13,7 @@ import Swal from 'sweetalert2';
     templateUrl: './acceso.component.html',
     styleUrls: ['./acceso.component.css'],
     standalone: true,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
+
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [CommonModule, RouterModule, FormsModule]
 })
@@ -41,7 +41,7 @@ export class AccesoComponent {
         void Swal.fire('Problemas acceso', authErrorMessage(err), 'error');
       }
     })
-    
-    
+
+
   }
 }
