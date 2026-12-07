@@ -114,3 +114,28 @@ describe('Render de datos asíncronos (regresión NoopNgZone)', () => {
   });
 });
 
+/**
+ * Routing: guard de autenticación y wildcard 404.
+ *
+ * Cubre los escenarios del delta de spec `angular/routing` que el E2E
+ * anterior no ejercitaba: rutas privadas sin sesión acaban en /acceso y
+ * los paths no mapeados muestran la vista "no encontrado". Tras el cambio
+ * a loadComponent ambos componentes se cargan en diferido; si el lazy
+ * loading falla, estos tests lo detectan en el primer despliegue.
+ */
+describe('Routing: guard y 404 (lazy routes)', () => {
+  it('sin sesión: /mis-cursos redirige a /acceso', () => {
+    cy.clearLocalStorage();
+    cy.visit('/mis-cursos');
+    cy.url({ timeout: 10000 }).should('include', '/acceso');
+    cy.get('h1').should('contain.text', 'Acceso a tu cuenta en el portal TFG');
+  });
+
+  it('ruta inexistente: muestra la vista "no encontrado"', () => {
+    cy.clearLocalStorage();
+    cy.visit('/ruta-inexistente-404');
+    cy.get('h1', { timeout: 10000 }).should('contain.text', 'Página no encontrada');
+    cy.contains('error 404');
+  });
+});
+

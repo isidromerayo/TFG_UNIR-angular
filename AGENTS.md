@@ -55,10 +55,11 @@ There is no `typecheck`/`format` script; `pnpm run build` is the gate.
 
 ## Architecture notes (not obvious from filenames)
 
-- `src/main.ts` bootstraps with `bootstrapApplication(AppComponent, { provideRouter(routes), provideHttpClient(withInterceptorsFromDi()) })`.
-  **`src/app/app.module.ts` is dead code** — nothing imports `AppModule`. Do not add
-  declarations/imports there; only the exported `routes` array in `app-routing.module.ts` is live.
-- Routes are all eager (no lazy loading). `AutenticacionGuard` protects `mis-datos` and `mis-cursos`.
+- `src/main.ts` bootstraps standalone with `bootstrapApplication(AppComponent, { providers: [provideRouter(routes), provideZoneChangeDetection({ eventCoalescing: true }), provideHttpClient(withInterceptors([authInterceptor, sesionInterceptor]))] })`.
+  There are no NgModule classes in the app shell (`app.module.ts` was removed 2026-12-07);
+  routing lives in `src/app/app.routes.ts` (plain `routes` array, no `AppRoutingModule` class).
+- All 12 routed components load lazily via `loadComponent` (one chunk per component);
+  `AutenticacionGuard` protects `mis-datos` and `mis-cursos` and stays eager.
 - Backend URL comes from `src/environments/`: `environment.ts` (dev, `http://localhost:8080/api`)
   and `environment.prod.ts` (`https://tfg-api.estilolibre.eu/api`, applied via `fileReplacements`
   in the production build). `src/app/utils/constants.ts` re-exports `API_URL = environment.apiUrl`.
