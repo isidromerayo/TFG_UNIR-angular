@@ -36,6 +36,7 @@ describe('AppComponent', () => {
 
   it('should render title', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('TFG - FFJ: AEP');
+    // F2.2: el logo del header es .logo-text (no un h1, que pertenece a la pagina)
+    expect(compiled.querySelector('.logo-text')?.textContent).toContain('TFG - FFJ: AEP');
   });
 });

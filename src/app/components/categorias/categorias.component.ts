@@ -16,12 +16,27 @@ export class CategoriasComponent {
 
   categorias:any = []
 
+  // F2.13 (M14): el error dejaba la lista en blanco sin señal alguna
+  cargando = true;
+  error = false;
+
   constructor(public servicio: CategoriaService){
-    servicio.getAllCategorias().subscribe({
+    this.cargarCategorias()
+  }
+
+  cargarCategorias(): void {
+    this.cargando = true;
+    this.error = false;
+    this.servicio.getAllCategorias().subscribe({
       next: (respuesta): void => {
         this.categorias = respuesta;
-    },
-    error: (err) => { console.error(err)  }
+      },
+      error: (err) => {
+        console.error(err)
+        this.error = true;
+        this.cargando = false;
+      },
+      complete: () => { this.cargando = false; }
     })
   }
 }

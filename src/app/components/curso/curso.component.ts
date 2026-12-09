@@ -18,6 +18,8 @@ export class CursoComponent implements OnInit {
 
   curso:any = {}
   add_curso = false;
+  // F2.13: el fallo de carga ya no deja la vista en "Cargando" perpetuo
+  error = false;
 
   constructor(public readonly servicio: CursoService, public readonly carrito: CarritoService, private readonly _route: ActivatedRoute, private readonly _router: Router){
 
@@ -31,7 +33,10 @@ export class CursoComponent implements OnInit {
         next: (respuesta): void => {
           this.curso = respuesta
       },
-      error: (err) => { console.error(err)  }
+      error: (err) => {
+        console.error(err)
+        this.error = true;
+      }
       });
     })
 

@@ -1,5 +1,10 @@
 <div class="container pagina-datos">
     <h1>Categorias de nuestros cursos</h1>
+    <div *ngIf="cargando" class="sin-resultados" role="status">Cargando…</div>
+    <div *ngIf="!cargando && error" class="sin-resultados">No se han podido cargar las categorías.
+        <button type="button" class="btn btn-link p-0" (click)="cargarCategorias()">Reintentar</button>
+    </div>
+    <div *ngIf="!cargando && !error && categorias.length === 0" class="sin-resultados">Sin categorías por ahora.</div>
         <section class="listado-categorias" *ngFor="let categoria of categorias; let i = index" >
             <div>
             <h2>{{ categoria.nombre}}</h2>
@@ -7,7 +12,7 @@
             <div>
                 {{ categoria.descripcion }}
                 <a [routerLink]="['/categoria', categoria.id]" class=""><span>ver cursos</span><i
-                    class="bi bi-arrow-right"></i></a>
+                    class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
         </section>
    

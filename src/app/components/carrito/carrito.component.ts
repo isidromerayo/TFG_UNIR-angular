@@ -29,8 +29,18 @@ export class CarritoComponent {
     return result;
   }
 
-  eliminarCurso(curso_id:number):void {
-    this.carrito.deleteCurso(curso_id)
+  // F2.12 (M8): la baja del carrito se confirma antes de mutar el store.
+  eliminarCurso(item:any):void {
+    void Swal.fire({
+      title: '¿Quitar "' + item.titulo + '" del carrito?',
+      showCancelButton: true,
+      confirmButtonText: 'Quitar',
+      cancelButtonText: 'Cancelar'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.carrito.deleteCurso(item.id)
+      }
+    });
   }
 
   comprar() {

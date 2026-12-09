@@ -44,6 +44,32 @@ describe('CarritoComponent', () => {
     fixture.detectChanges();
   });
 
+  it('no elimina el producto hasta confirmar la baja (F2.12)', async () => {
+    const swalSpy = spyOn(Swal, 'fire').and.returnValue(
+      Promise.resolve({ isConfirmed: true } as any)
+    );
+    const item = { id: 5, titulo: 'Curso X' };
+
+    component.eliminarCurso(item);
+    // pendiente de confirmacion: aun no muta
+    expect(carritoService.deleteCurso).not.toHaveBeenCalled();
+
+    await Promise.resolve();
+    expect(swalSpy).toHaveBeenCalledWith(
+      jasmine.objectContaining({ showCancelButton: true })
+    );
+    expect(carritoService.deleteCurso).toHaveBeenCalledWith(5);
+  });
+
+  it('cancelar la baja deja el producto en el carrito (F2.12)', async () => {
+    spyOn(Swal, 'fire').and.returnValue(Promise.resolve({ isConfirmed: false } as any));
+
+    component.eliminarCurso({ id: 5, titulo: 'Curso X' });
+    await Promise.resolve();
+
+    expect(carritoService.deleteCurso).not.toHaveBeenCalled();
+  });
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });

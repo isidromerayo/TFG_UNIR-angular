@@ -4,16 +4,28 @@
     <a [routerLink]="['/home']" class="logo d-flex align-items-center">
       <img src="assets/img/angular.svg" alt="Logo Angular" class="unir-logo" />
       <img src="assets/img/Unir_2021_logo.svg" alt="Logo UNIR" class="unir-logo" />
-      <h1>TFG - FFJ: AEP</h1>
+      <!-- F2.2: el logo no compite con el encabezado principal de la pagina -->
+      <span class="logo-text">TFG - FFJ: AEP</span>
     </a>
 
-    <i class="mobile-nav-toggle mobile-nav-show bi bi-list"></i>
-    <i class="mobile-nav-toggle mobile-nav-hide d-none bi bi-x"></i>
-    <nav id="navbar" class="navbar">
+    <!-- F2.1 (design D2): toggle accesible; el estado vive en el componente y
+         las clases del vendido se conservan para el CSS de posicionamiento -->
+    <button type="button" class="mobile-nav-toggle mobile-nav-show" [class.d-none]="navAbierto"
+      data-cy="mobile-nav-toggle" id="mobile-nav-toggle" aria-controls="navbar"
+      [attr.aria-expanded]="navAbierto ? 'true' : 'false'"
+      [attr.aria-label]="navAbierto ? 'Cerrar menú' : 'Abrir menú'" (click)="toggleNav($event)">
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="mobile-nav-toggle mobile-nav-hide" [class.d-none]="!navAbierto"
+      data-cy="mobile-nav-close" aria-controls="navbar" [attr.aria-expanded]="navAbierto ? 'true' : 'false'"
+      aria-label="Cerrar menú" (click)="toggleNav($event)">
+      <i class="bi bi-x" aria-hidden="true"></i>
+    </button>
+    <nav id="navbar" class="navbar" aria-label="Navegación principal">
       <ul>
         <li><a [routerLink]="['/home']" routerLinkActive="active">Home</a></li>
         <li class="dropdown"><a [routerLink]="['/categorias']"
-            routerLinkActive="active"><span>Categorias</span><i class="bi bi-chevron-down dropdown-indicator"></i></a>
+            routerLinkActive="active"><span>Categorias</span><i class="bi bi-chevron-down dropdown-indicator" aria-hidden="true"></i></a>
           <ul>
             <li *ngFor="let categoria of categorias">
               <a [routerLink]="['/categoria', categoria.id]">{{ categoria.nombre }}</a>
@@ -21,17 +33,20 @@
             <li><a [routerLink]="['/categorias']" routerLinkActive="active">...</a></li>
           </ul>
         </li>
-        <li><a [routerLink]="['/carrito']" routerLinkActive="active" title="carrito de la compra"><i class="bi bi-cart4"
-              title="carito de la compra" aria-hidden="true"> carrito</i></a></li>
+        <!-- F2.3: texto accesible fuera del icono; sin title con errata -->
+        <li><a [routerLink]="['/carrito']" routerLinkActive="active" data-cy="carrito-link" title="Carrito de la compra"><span>Carrito</span><i class="bi bi-cart4"
+              aria-hidden="true"></i></a></li>
         <li><a [routerLink]="['/registro']" routerLinkActive="active">Registro</a></li>
         <li *ngIf="!isLogin()"><a [routerLink]="['/acceso']" routerLinkActive="active" class="get-a-quote">Acceso</a>
         </li>
         <li class="dropdown" *ngIf="isLogin()"><a [routerLink]="['/mis-datos']"
-            routerLinkActive="active"><span><i class="bi bi-file-person iconos-menu"> Privado</i></span><i class="bi bi-chevron-down dropdown-indicator"></i></a>
+            routerLinkActive="active"><span><i class="bi bi-file-person iconos-menu" aria-hidden="true"></i> Privado</span><i class="bi bi-chevron-down dropdown-indicator" aria-hidden="true"></i></a>
           <ul>
             <li><a [routerLink]="['/mis-datos']" routerLinkActive="active">Mis datos</a></li>
             <li><a [routerLink]="['/mis-cursos']" routerLinkActive="active">Mis cursos</a></li>
-            <li><a href="#" (click)="logout()">Desconectar</a></li>
+            <!-- F2.9 (M7): logout como boton con confirmacion -->
+            <li><button type="button" class="logout-enlace" data-cy="logout" (click)="logout()">Desconectar</button>
+            </li>
           </ul>
         </li>
       </ul>

@@ -179,3 +179,98 @@
     font-weight: bold;
     padding-bottom: 0.25em;
 }
+/*--------------------------------------------------------------
+# Capa propia WIG (docs/plans/2026-12-07): overrides sobre el CSS
+# vendido de assets/css/main.css, que no se edita. Cada bloque
+# indica la regla vendida que compensa.
+--------------------------------------------------------------*/
+
+/* F2.7 - La plantilla no define skip-link; oculto hasta recibir foco. */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  z-index: 99999;
+  padding: 0.5em 1em;
+  background: #ffffff;
+  color: #0d42ff;
+  border: 2px solid #0d42ff;
+  border-radius: 0 0 4px 0;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* F2.7 - Compensa el .fixed-top vendido: el destino del skip-link
+   no debe quedar oculto bajo la barra superior. */
+#main {
+  scroll-margin-top: 90px;
+}
+
+/* F2.6 - El vendido (~assets/css/main.css:411 y :423) abre los submenus de
+   escritorio solo con :hover; se anade el equivalente por foco. */
+@media (min-width: 1280px) {
+  .navbar .dropdown:focus-within > ul {
+    opacity: 1;
+    top: 100%;
+    visibility: visible;
+  }
+
+  .navbar .dropdown .dropdown:focus-within > ul {
+    opacity: 1;
+    top: 0;
+    left: 100%;
+    visibility: visible;
+  }
+}
+
+/* F2.1 - El toggle movil pasa a <button>; se anulan los estilos de
+   formulario del UA conservando el posicionamiento vendido. */
+button.mobile-nav-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  line-height: 0;
+}
+
+/* F2.9 - Logout como <button> con la tipografia de los enlaces de menu. */
+.navbar ul .logout-enlace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 20px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  color: #9195a0;
+  text-align: left;
+}
+
+.navbar ul .logout-enlace:hover,
+.navbar ul .logout-enlace:focus {
+  color: var(--color-primary);
+}
+
+/* F3.11 - El vendido (~assets/css/main.css:1766) hace outline:none en el foco
+   del buscador del hero sin reemplazo; se devuelve solo para teclado. */
+.hero form .form-control:focus-visible {
+  outline: 2px solid #0d42ff !important;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #0d42ff;
+  outline-offset: 2px;
+}
