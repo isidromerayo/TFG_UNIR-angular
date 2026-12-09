@@ -18,6 +18,9 @@ export class SliderComponent {
   }
 
   goSearch(){
+    if (!this.query_string.trim()) {
+      return;
+    }
     void this._router.navigate(['/buscar/',this.query_string])
   }
 }
