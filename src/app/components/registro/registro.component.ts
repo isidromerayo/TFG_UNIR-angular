@@ -25,6 +25,7 @@ export class RegistroComponent {
 
   usuario: Usuario = {} as Usuario;
   submitted = false;
+  enviando = false;
   message_process = "";
 
   constructor(public servicio: UsuarioService, private readonly route: ActivatedRoute, private readonly router: Router) {
@@ -33,6 +34,7 @@ export class RegistroComponent {
 
   onReset(formulario: any): void {
     formulario.form.reset();
+    this.submitted = false;
   }
 
   /** Mensaje legible a partir del error de la API (mapeo compartido en utils/api-error). */
@@ -40,19 +42,54 @@ export class RegistroComponent {
     return formatError(err);
   }
 
+  /** F3.3: id del primer control invalido, en orden de tabulacion. */
+  private primerControlInvalido(formulario: any): string | null {
+    const orden: [string, string][] = [
+      ['nombre', 'nombre'],
+      ['apellidos', 'apellidos'],
+      ['email', 'email'],
+      ['pass', 'pass'],
+    ];
+    for (const [control, id] of orden) {
+      if (formulario.form.controls?.[control]?.invalid) {
+        return id;
+      }
+    }
+    return null;
+  }
+
   crearUsuario(formulario: any) {
     if (formulario.form.status!="VALID") {
-      alert('formulario no válido')
+      // F3.3/F3.5: nada de alert() nativo; errores inline + foco al primer
+      // campo invalido (la regla: submit activo, el usuario descubre que falta).
+      this.submitted = true;
+      const id = this.primerControlInvalido(formulario)
+      if (id) {
+        setTimeout(() => document.getElementById(id)?.focus())
+        void Swal.fire(
+          'Registro incompleto',
+          'Revise los campos marcados: todos los obligatorios deben completarse correctamente.',
+          'warning'
+        )
+      }
+      return
+    }
+    if (this.enviando) {
+      // F3.3: doble-submit imposible mientras la peticion esta en vuelo
       return
     }
     this.submitted = true;
+    this.enviando = true;
 
     this.servicio.crear(this.usuario).subscribe({
       next: (_respuesta: any): void => {
+        this.enviando = false;
         void Swal.fire('Alta', 'Se ha registrado su usuario correctamente, recibirá un correo para confirmar el alta');
         formulario.form.reset();
+        this.submitted = false;
         void this.router.navigate(["/acceso"])
       }, error: (err: ApiError) => {
+        this.enviando = false;
         void Swal.fire(
           'Alta de usuario',
           'Ha habido problemas con su registro: ' + this.formatError(err),

@@ -11,7 +11,7 @@
                     possimus vel reprehenderit</p>
                 <form #searchFomr="ngForm" (ngSubmit)="goSearch()" class="form-search d-flex align-items-stretch mb-3">
                     <input type="search" class="form-control" [(ngModel)]="query_string" name="search" placeholder="nombre del curso"
-                        aria-label="buscador de cursos" />
+                        autocomplete="off" aria-label="buscador de cursos" />
                     <button type="submit" class="btn btn-primary">Buscar</button>
                 </form>
             </div>
