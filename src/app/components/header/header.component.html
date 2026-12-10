@@ -2,8 +2,8 @@
   <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
 
     <a [routerLink]="['/home']" class="logo d-flex align-items-center">
-      <img src="assets/img/angular.svg" alt="Logo Angular" class="unir-logo" />
-      <img src="assets/img/Unir_2021_logo.svg" alt="Logo UNIR" class="unir-logo" />
+      <img src="assets/img/angular.svg" alt="Logo Angular" class="unir-logo" width="40" height="40" />
+      <img src="assets/img/Unir_2021_logo.svg" alt="Logo UNIR" class="unir-logo" width="100" height="40" />
       <!-- F2.2: el logo no compite con el encabezado principal de la pagina -->
       <span class="logo-text">TFG - FFJ: AEP</span>
     </a>
@@ -27,7 +27,7 @@
         <li class="dropdown"><a [routerLink]="['/categorias']"
             routerLinkActive="active"><span>Categorías</span><i class="bi bi-chevron-down dropdown-indicator" aria-hidden="true"></i></a>
           <ul>
-            <li *ngFor="let categoria of categorias">
+            <li *ngFor="let categoria of categorias; trackBy: trackById">
               <a [routerLink]="['/categoria', categoria.id]">{{ categoria.nombre }}</a>
             </li>
             <li><a [routerLink]="['/categorias']" routerLinkActive="active">Ver todas</a></li>

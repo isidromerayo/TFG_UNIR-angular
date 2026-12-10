@@ -1,7 +1,7 @@
 <div class="pagina-datos container">
     <h1>Mis cursos</h1>
     <section class="detalle-curso card" *ngIf="cursos.length > 0; else noCursos">
-        <div *ngFor="let curso of cursos">
+        <div *ngFor="let curso of cursos; trackBy: trackById">
             <h2>{{curso.titulo}}</h2>
             <p>{{curso.descripcion}}</p>
         </div>

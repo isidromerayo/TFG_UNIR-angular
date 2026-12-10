@@ -6,7 +6,7 @@
                 <a [routerLink]="['/home']">Volver al inicio</a>
             </p>
         </div>
-        <section class="listado-categorias" *ngFor="let curso of cursos; let i = index" >
+        <section class="listado-categorias" *ngFor="let curso of cursos; let i = index; trackBy: trackById" >
             <div>
             <h2>{{ curso.titulo}}</h2>
             </div>

@@ -75,4 +75,9 @@ export class HomeComponent {
         complete: () => { this.cargandoActualizaciones = false; }
       })
     }
+
+  /** F5.11: *ngFor con trackBy por id (evita recrear filas en cada CD). */
+  trackById(_i: number, item: any): number | string {
+    return item?.id ?? item?.curso?.id ?? _i;
+  }
 }

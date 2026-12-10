@@ -11,7 +11,7 @@
                 <button type="button" class="btn btn-link p-0" (click)="cargarCursos()">Reintentar</button>
             </div>
             <div *ngIf="!cargandoCursos && !errorCursos && cursos.length === 0" class="sin-resultados">Sin cursos destacados por ahora.</div>
-            <div class="col-lg-4 col-md-6 service-item d-flex" *ngFor="let curso of cursos">
+            <div class="col-lg-4 col-md-6 service-item d-flex" *ngFor="let curso of cursos; trackBy: trackById">
                 <div>
                     <h3>{{curso.titulo}}</h3>
                     <p class="description">{{ curso.descripcion}}</p>
@@ -37,7 +37,7 @@
                 <button type="button" class="btn btn-link p-0" (click)="cargarOpiniones()">Reintentar</button>
             </div>
             <div *ngIf="!cargandoOpiniones && !errorOpiniones && opiniones.length === 0" class="sin-resultados">Sin opiniones por ahora.</div>
-            <div class="col-lg-4 col-md-6 service-item d-flex" *ngFor="let valoracion of opiniones">
+            <div class="col-lg-4 col-md-6 service-item d-flex" *ngFor="let valoracion of opiniones; trackBy: trackById">
                 <div>
                     <p class="description">Valoración: <b>{{ valoracion.puntuacion }}/5</b></p>
                     <p class="description">{{ valoracion.comentario }}</p>
@@ -62,7 +62,7 @@
                 <button type="button" class="btn btn-link p-0" (click)="cargarActualizaciones()">Reintentar</button>
             </div>
             <div *ngIf="!cargandoActualizaciones && !errorActualizaciones && actualizaciones.length === 0" class="sin-resultados">Sin actualizaciones recientes.</div>
-            <div class="col-lg-4 col-md-6 service-item d-flex" *ngFor="let actualizacion of actualizaciones">
+            <div class="col-lg-4 col-md-6 service-item d-flex" *ngFor="let actualizacion of actualizaciones; trackBy: trackById">
                 <div>
                     <p class="description">actualizado: <b>{{ actualizacion.fechaActualizacion | formatoFecha }}</b></p>
                     <h3>{{actualizacion.titulo}} </h3>
