@@ -16,6 +16,9 @@ export class BusquedaComponent implements OnInit {
 
   cursos: any[] = [];
   query_string = '';
+  // F6: el fallo no debe verse como "no hay resultados"
+  cargando = true;
+  error = false;
 
   constructor(private readonly service: CursoService, private readonly _route: ActivatedRoute, private readonly _router: Router) {
   }
@@ -23,11 +26,17 @@ export class BusquedaComponent implements OnInit {
   ngOnInit() {
     this._route.params.subscribe((params: Params) => {
       this.query_string = params['search'];
+      this.cargando = true;
+      this.error = false;
       this.service.search(this.query_string).subscribe({
         next: (respuesta): void => {
           this.cursos = respuesta
         },
-        error: (err) => { console.error(err) }
+        error: (err) => {
+          console.error(err)
+          this.error = true;
+        },
+        complete: () => { this.cargando = false; }
       })
     })
   }

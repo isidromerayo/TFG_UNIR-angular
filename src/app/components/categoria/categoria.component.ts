@@ -17,6 +17,9 @@ export class CategoriaComponent implements OnInit {
 
   categoria: any = {};
   categoria_cursos: any[] = [];
+  // F6: el error de red no debe presentarse como "Sin cursos en esta categoria"
+  cargando = true;
+  errorCursos = false;
 
   constructor(public readonly servicio: CategoriaService, private readonly _route: ActivatedRoute, private readonly _router: Router) {
 
@@ -30,11 +33,17 @@ export class CategoriaComponent implements OnInit {
         },
         error: (err) => { console.error(err) }
       });
+      this.cargando = true;
+      this.errorCursos = false;
       this.servicio.getCategoriaIdCursos(id).subscribe({
         next: (respuesta): void => {
           this.categoria_cursos = respuesta
         },
-        error: (err) => { console.error(err) }
+        error: (err) => {
+          console.error(err)
+          this.errorCursos = true;
+        },
+        complete: () => { this.cargando = false; }
       });
     })
   }

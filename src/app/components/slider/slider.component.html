@@ -7,7 +7,7 @@
                 <p>Compara valoraciones, precios y contenidos de los cursos y encuentra el que mejor encaja con
                     lo que buscas.</p>
                 <form #searchFomr="ngForm" (ngSubmit)="goSearch()" class="form-search d-flex align-items-stretch mb-3">
-                    <input type="search" class="form-control" [(ngModel)]="query_string" name="search" placeholder="nombre del curso"
+                    <input type="search" class="form-control" [(ngModel)]="query_string" name="search" placeholder="ej. Angular…"
                         autocomplete="off" aria-label="buscador de cursos" />
                     <button type="submit" class="btn btn-primary">Buscar</button>
                 </form>

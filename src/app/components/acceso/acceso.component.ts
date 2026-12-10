@@ -49,7 +49,7 @@ export class AccesoComponent {
         this.usuario_auth = respuesta;
         this.servicioLogin.register(respuesta)
         // mensaje de OK y redireccionar a parte privada
-        void Swal.fire('Acceso','Logeado correctamente');
+        void Swal.fire('Acceso','Sesión iniciada correctamente');
         void this.router.navigate(["/mis-cursos"])
       },
       error: (err) => {

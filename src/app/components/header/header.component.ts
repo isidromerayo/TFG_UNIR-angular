@@ -29,6 +29,18 @@ export class HeaderComponent implements OnDestroy {
   // stopImmediatePropagation es solo un seguro si ese orden cambia.
   navAbierto = false;
 
+  // F6: estado de los submenus del drawer (el JS vendido nunca binda en el SPA)
+  sub: Record<string, boolean> = {};
+
+  toggleSubmenu(event: MouseEvent, clave: string): void {
+    if (!window.matchMedia('(max-width: 1279px)').matches) {
+      return; // escritorio: hover/:focus-within CSS
+    }
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    this.sub = { ...this.sub, [clave]: !this.sub[clave] };
+  }
+
   private readonly navSub: Subscription;
 
   constructor(public servicio: HomeService, private readonly servicioLogin: AuthService, private readonly router: Router) {
@@ -37,6 +49,7 @@ export class HeaderComponent implements OnDestroy {
           this.categorias = respuesta
       },
     })
+    document.addEventListener('keydown', this.aoEscape);
     // Al navegar, cerrar el panel movil abierto.
     this.navSub = router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
@@ -45,7 +58,14 @@ export class HeaderComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     this.navSub.unsubscribe();
+    document.removeEventListener('keydown', this.aoEscape);
   }
+
+  private readonly aoEscape = (event: KeyboardEvent): void => {
+    if (event.key === 'Escape' && this.navAbierto) {
+      this.cerrarNav();
+    }
+  };
 
   toggleNav(event: MouseEvent): void {
     event.preventDefault();
@@ -59,6 +79,7 @@ export class HeaderComponent implements OnDestroy {
       this.navAbierto = false;
       document.body.classList.remove('mobile-nav-active');
     }
+    this.sub = {};
   }
 
   isLogin() {
@@ -77,7 +98,7 @@ export class HeaderComponent implements OnDestroy {
         return;
       }
       this.servicioLogin.logout()
-      void Swal.fire('Acceso','Cierre de sesion correcta');
+      void Swal.fire('Acceso','Cierre de sesión correcta');
       void this.router.navigate(["/home"])
     });
   }

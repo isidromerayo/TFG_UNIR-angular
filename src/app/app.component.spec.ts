@@ -34,6 +34,17 @@ describe('AppComponent', () => {
     expect(component.title).toEqual('frontend-angular');
   });
 
+  it('expone skip-link como primer enfocable hacia #main (F2.7)', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const skip = compiled.querySelector('a.skip-link');
+    expect(skip?.getAttribute('href')).toBe('#main');
+    expect((skip?.textContent ?? '').trim()).toBe('Saltar al contenido');
+    expect(compiled.querySelector('main#main')).toBeTruthy();
+    const enfocables = Array.from(compiled.querySelectorAll('a[href], button, input'));
+    // comparacion por referencia materializada (evita Element|null en toBe)
+    expect(skip ? enfocables[0] === skip : false).toBeTrue();
+  });
+
   it('should render title', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     // F2.2: el logo del header es .logo-text (no un h1, que pertenece a la pagina)

@@ -157,6 +157,38 @@ describe('HeaderComponent', () => {
       expect(fixture.nativeElement.querySelector('.logo .logo-text').textContent).toBe('TFG - FFJ: AEP');
     });
 
+    it('en móvil el click del enlace padre abre el submenu (F6)', () => {
+      localStorage.setItem('isLoggedIn', 'true');
+      const matchSpy = spyOn(window, 'matchMedia').and.returnValue({
+        matches: true, media: '', addListener: () => undefined, removeListener: () => undefined,
+        addEventListener: () => undefined, removeEventListener: () => undefined, dispatchEvent: () => false
+      } as any);
+
+      fixture.detectChanges();
+      const padre: HTMLElement = fixture.nativeElement.querySelector('li.dropdown a[href="/categorias"]');
+      padre.click();
+      fixture.detectChanges();
+
+      const submenu = padre.nextElementSibling as HTMLElement;
+      expect(submenu.classList.contains('dropdown-active')).toBeTrue();
+      void matchSpy;
+    });
+
+    it('Escape cierra el drawer movil (F6)', async () => {
+      fixture.detectChanges();
+      const toggle: HTMLButtonElement = fixture.nativeElement.querySelector('button.mobile-nav-toggle.mobile-nav-show');
+      toggle.click();
+      fixture.detectChanges();
+      expect(component.navAbierto).toBeTrue();
+
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      // el handler corre en la zona: comprobar estado sin forzar una segunda
+      // pasada de CD dentro del mismo microtask (NG0100 en el test)
+      expect(component.navAbierto).toBeFalse();
+      await fixture.whenStable();
+      document.body.classList.remove('mobile-nav-active');
+    });
+
     it('el logout del menú privado es un botón (F2.9)', () => {
       localStorage.setItem('isLoggedIn', 'true');
       fixture.detectChanges();

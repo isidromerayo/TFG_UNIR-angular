@@ -1,12 +1,18 @@
 <div class="pagina-datos container">
     <h1>Mis cursos</h1>
-    <section class="detalle-curso card" *ngIf="cursos.length > 0; else noCursos">
+    <p *ngIf="cargando" role="status" class="sin-resultados">Cargando…</p>
+    <section *ngIf="!cargando && error" role="status" class="detalle-curso card">
+        <p>No se han podido cargar tus cursos.
+            <button type="button" class="btn btn-link p-0" (click)="cargar()">Reintentar</button>
+        </p>
+    </section>
+    <section class="detalle-curso card" *ngIf="!cargando && !error && cursos.length > 0; else noCursos">
         <div *ngFor="let curso of cursos; trackBy: trackById">
             <h2>{{curso.titulo}}</h2>
             <p>{{curso.descripcion}}</p>
         </div>
     </section>
     <ng-template #noCursos>
-        <p>No tienes cursos matriculados.</p>
+        <p *ngIf="!cargando && !error">No tienes cursos matriculados.</p>
     </ng-template>
 </div>

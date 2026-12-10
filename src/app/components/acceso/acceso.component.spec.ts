@@ -59,7 +59,7 @@ describe('AccesoComponent', () => {
       expect(authService.login).toHaveBeenCalledWith(component.login_usuario);
       expect(component.usuario_auth).toEqual(mockUsuarioAuth);
       expect(authService.register).toHaveBeenCalledWith(mockUsuarioAuth);
-      expect(swalSpy).toHaveBeenCalledWith('Acceso', 'Logeado correctamente');
+      expect(swalSpy).toHaveBeenCalledWith('Acceso', 'Sesión iniciada correctamente');
       expect(router.navigate).toHaveBeenCalledWith(['/mis-cursos']);
     });
 

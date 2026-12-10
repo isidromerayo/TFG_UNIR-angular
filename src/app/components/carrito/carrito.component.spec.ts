@@ -112,7 +112,7 @@ describe('CarritoComponent', () => {
     
     expect(carritoService.hasItems).toHaveBeenCalled();
     expect(swalSpy).toHaveBeenCalledWith(jasmine.objectContaining({
-      title: '¿Estas seguro de realizar la compra?',
+      title: '¿Estás seguro de realizar la compra?',
       text: "No se puede deshacer",
       icon: "question",
       showCancelButton: true,

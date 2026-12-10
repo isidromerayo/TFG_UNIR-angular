@@ -10,7 +10,7 @@
             <p class="description">Valoración: <b>{{ curso.valoracionMedia }}/5</b></p> 
             <p class="description">Precio {{ curso.precio | formatoMoneda }}</p>
             <p class="descripcion">Creado: {{ curso.fechaCreacion | formatoFecha }} / actualizado: {{ curso.fechaActualizacion | formatoFecha }}</p>
-            <p *ngIf="curso.instructor" class="info-instructor">Instructor: {{ curso.instructor.nombre }} {{ curso.instructor.apellidos }} <i aria-hidden="true">"{{ curso.instructor.descripcion}}"</i></p>
+            <p *ngIf="curso.instructor" class="info-instructor">Instructor: {{ curso.instructor.nombre }} {{ curso.instructor.apellidos }} <i>“{{ curso.instructor.descripcion }}”</i></p>
             <p><button type="button" (click)="addCarritoCurso(curso)" class="btn btn-primary borrar-form">Comprar curso</button></p>
     </section>
 </div>

@@ -33,7 +33,7 @@ export class CarritoComponent {
   // F2.12 (M8): la baja del carrito se confirma antes de mutar el store.
   eliminarCurso(item:any):void {
     void Swal.fire({
-      title: '¿Quitar "' + item.titulo + '" del carrito?',
+      title: `¿Quitar \u201C${item.titulo}\u201D del carrito?`,
       showCancelButton: true,
       confirmButtonText: 'Quitar',
       cancelButtonText: 'Cancelar'
@@ -48,7 +48,7 @@ export class CarritoComponent {
     if(this.servicioLogin.isLoginUser()) {
       if (this.carrito.hasItems()) {
         Swal.fire({
-          title: '¿Estas seguro de realizar la compra?',
+          title: '¿Estás seguro de realizar la compra?',
           text: "No se puede deshacer",
           icon: "question",
           showCancelButton: true,
