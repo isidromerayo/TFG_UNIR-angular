@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { HomeService } from 'src/app/services/home.service';
 import { SliderComponent } from '../slider/slider.component';
+import { FormatoMonedaPipe, FormatoFechaPipe } from 'src/app/utils/format.pipes';
 
 @Component({
     selector: 'app-home',
@@ -11,7 +12,7 @@ import { SliderComponent } from '../slider/slider.component';
     standalone: true,
 
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [CommonModule, RouterModule, SliderComponent]
+    imports: [CommonModule, RouterModule, FormatoMonedaPipe, FormatoFechaPipe, SliderComponent]
 })
 
 export class HomeComponent {

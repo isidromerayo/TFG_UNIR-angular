@@ -8,14 +8,14 @@
             <div>
                 <h2>Cursos a comprar</h2>
                 <ul>
-                    <li *ngFor="let item of myCart$ | async" class="curso-carrito">{{ item.titulo }} - {{ item.precio}} <button type="button" class="btn btn-warning borrar-curso-carrito"
+                    <li *ngFor="let item of myCart$ | async" class="curso-carrito">{{ item.titulo }} - {{ item.precio | formatoMoneda }} <button type="button" class="btn btn-warning borrar-curso-carrito"
                             [attr.aria-label]="'Quitar del carrito ' + item.titulo"
-                            (click)="eliminarCurso(item)">borrar</button></li>
+                            (click)="eliminarCurso(item)">Quitar</button></li>
                 </ul>
             </div>
-            <div class="total-carrito">Total: <span class="destacar-info">{{ totalCosteCursos() }}</span></div>
+            <div class="total-carrito">Total: <span class="destacar-info">{{ totalCosteCursos() | formatoMoneda }}</span></div>
             <div class="boton-comprar">
-                <button class="btn btn-primary" (click)="comprar()">comprar</button>
+                <button class="btn btn-primary" (click)="comprar()">Finalizar compra</button>
             </div>
         </div>
 

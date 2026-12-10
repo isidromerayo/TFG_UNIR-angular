@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Params, Router } from '@angular/router';
 import { CategoriaService } from 'src/app/services/categoria.service';
+import { FormatoMonedaPipe, FormatoFechaPipe } from 'src/app/utils/format.pipes';
 
 @Component({
     selector: 'app-categoria',
@@ -10,7 +11,7 @@ import { CategoriaService } from 'src/app/services/categoria.service';
     standalone: true,
 
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [CommonModule, RouterModule]
+    imports: [CommonModule, RouterModule, FormatoMonedaPipe, FormatoFechaPipe]
 })
 export class CategoriaComponent implements OnInit {
 

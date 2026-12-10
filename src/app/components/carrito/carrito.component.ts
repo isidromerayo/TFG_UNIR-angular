@@ -4,6 +4,7 @@ import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth.service';
 import { CarritoService } from 'src/app/services/carrito.service';
 import Swal from 'sweetalert2';
+import { FormatoMonedaPipe, FormatoFechaPipe } from 'src/app/utils/format.pipes';
 
 @Component({
     selector: 'app-carrito',
@@ -12,7 +13,7 @@ import Swal from 'sweetalert2';
     standalone: true,
 
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [CommonModule, RouterModule]
+    imports: [CommonModule, RouterModule, FormatoMonedaPipe, FormatoFechaPipe]
 })
 export class CarritoComponent {
 

@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Params, Router } from '@angular/router';
 import { ValoracionService } from 'src/app/services/valoracion.service';
+import { FormatoMonedaPipe, FormatoFechaPipe } from 'src/app/utils/format.pipes';
 
 @Component({
     selector: 'app-valoracion',
@@ -10,7 +11,7 @@ import { ValoracionService } from 'src/app/services/valoracion.service';
     standalone: true,
 
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [CommonModule, RouterModule]
+    imports: [CommonModule, RouterModule, FormatoMonedaPipe, FormatoFechaPipe]
 })
 
 export class ValoracionComponent implements OnInit {
