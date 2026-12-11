@@ -23,20 +23,37 @@ export class AccesoComponent {
 
   usuario_auth: UsuarioAuth = {} as UsuarioAuth;
 
+  // F3.3/F3.4: errores inline + bloqueo de doble-submit durante la peticion
+  submitted = false;
+  enviando = false;
+
   constructor(private readonly servicioLogin:AuthService, private readonly router:Router ) {
 
   }
 
-  loginUsuario() {
+  loginUsuario(formulario?: any) {
+    if (formulario?.form?.invalid) {
+      this.submitted = true;
+      const primerInvalido = formulario.form.controls?.email?.invalid ? 'inputEmail' : 'inputPassword'
+      setTimeout(() => document.getElementById(primerInvalido)?.focus())
+      return
+    }
+    if (this.enviando) {
+      return
+    }
+    this.enviando = true;
     this.servicioLogin.login(this.login_usuario).subscribe({
       next: (respuesta) => {
+        this.enviando = false;
+        this.submitted = false;
         this.usuario_auth = respuesta;
         this.servicioLogin.register(respuesta)
         // mensaje de OK y redireccionar a parte privada
-        void Swal.fire('Acceso','Logeado correctamente');
+        void Swal.fire('Acceso','Sesión iniciada correctamente');
         void this.router.navigate(["/mis-cursos"])
       },
       error: (err) => {
+        this.enviando = false;
         // mensaje de ERROR según el estado HTTP (401 credenciales, 429 límite de intentos…)
         void Swal.fire('Problemas acceso', authErrorMessage(err), 'error');
       }

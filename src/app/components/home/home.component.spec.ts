@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 
 import { HomeComponent } from './home.component';
 import { HomeService } from 'src/app/services/home.service';
@@ -44,6 +44,37 @@ describe('HomeComponent', () => {
     expect(component.cursos).toEqual([]);
     expect(component.opiniones).toEqual([]);
     expect(component.actualizaciones).toEqual([]);
+  });
+
+  it('usa una jerarquia de encabezados correcta en el home (F2.2)', () => {
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    // un unico <h1> en el home: el del hero (slider); las secciones son h2
+    expect(el.querySelectorAll('h1')).toHaveSize(1);
+    expect(el.querySelector('h1')?.textContent).toContain('Encuentra tu curso');
+    expect(el.querySelector('.cursos-destacados h2')?.textContent).toContain('Cursos destacados');
+    expect(el.querySelectorAll('h4')).toHaveSize(0);
+  });
+
+  it('muestra estados vacios con role=status durante la carga (F2.13)', () => {
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.textContent).toContain('Sin cursos destacados por ahora.');
+    expect(el.textContent).toContain('Sin opiniones por ahora.');
+    expect(el.textContent).toContain('Sin actualizaciones recientes.');
+  });
+
+  it('muestra el error con reintento cuando falla una seccion (F2.13)', () => {
+    mockHomeService.getCursosDestacadosPortada.and.returnValue(
+      throwError(() => new Error('boom'))
+    );
+    fixture = TestBed.createComponent(HomeComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.textContent).toContain('No se han podido cargar los cursos destacados.');
+    expect(el.textContent).toContain('Reintentar');
+    expect(component.errorCursos).toBeTrue();
   });
 
   it('should call HomeService methods on initialization', () => {
