@@ -1,6 +1,6 @@
 <div class="pagina-datos container">
     <h1>Mis cursos</h1>
-    <output *ngIf="cargando" class="sin-resultados">Cargando…</output>
+    <output *ngIf="cargando" class="status-bloque sin-resultados">Cargando…</output>
     <section *ngIf="!cargando && error" class="detalle-curso card">
         <output>No se han podido cargar tus cursos.
             <button type="button" class="btn btn-link p-0" (click)="cargar()">Reintentar</button>

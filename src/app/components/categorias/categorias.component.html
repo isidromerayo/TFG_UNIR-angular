@@ -1,7 +1,7 @@
 <div class="container pagina-datos">
     <h1>Categorías de nuestros cursos</h1>
-    <output *ngIf="cargando" class="sin-resultados">Cargando…</output>
-    <output *ngIf="!cargando && error" class="sin-resultados">No se han podido cargar las categorías.
+    <output *ngIf="cargando" class="status-bloque sin-resultados">Cargando…</output>
+    <output *ngIf="!cargando && error" class="status-bloque sin-resultados">No se han podido cargar las categorías.
         <button type="button" class="btn btn-link p-0" (click)="cargarCategorias()">Reintentar</button>
     </output>
     <div *ngIf="!cargando && !error && categorias.length === 0" class="sin-resultados">Sin categorías por ahora.</div>

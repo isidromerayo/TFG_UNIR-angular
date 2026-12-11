@@ -1,11 +1,11 @@
 <div class="container pagina-datos">
     <h1>Opinión</h1>
-    <section class="detalle_opinion">
+    <section class="detalle_opinion ugc-bloque">
         <div *ngIf="alumno" class="datos-alumno">
             {{ alumno.nombre }} {{ alumno.apellidos }}
         </div>
-        <output *ngIf="cargando" class="sin-resultados">Cargando…</output>
-        <output *ngIf="error" class="sin-resultados">No se ha podido cargar la opinión.</output>
+        <output *ngIf="cargando" class="status-bloque sin-resultados">Cargando…</output>
+        <output *ngIf="error" class="status-bloque sin-resultados">No se ha podido cargar la opinión.</output>
         <div class="info-valoracion" *ngIf="valoracion">
             Valoración <span class="valoracion-puntos">{{valoracion.puntuacion}}/5</span> / Fecha <span class="fecha">{{ valoracion.fecha | formatoFecha }}</span>
             

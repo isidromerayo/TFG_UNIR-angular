@@ -6,8 +6,8 @@
             <div>
                 <h2>Cursos destacados</h2>
             </div>
-            <output *ngIf="cargandoCursos" class="sin-resultados">Cargando…</output>
-            <output *ngIf="!cargandoCursos && errorCursos" class="sin-resultados">No se han podido cargar los cursos destacados.
+            <output *ngIf="cargandoCursos" class="status-bloque sin-resultados">Cargando…</output>
+            <output *ngIf="!cargandoCursos && errorCursos" class="status-bloque sin-resultados">No se han podido cargar los cursos destacados.
                 <button type="button" class="btn btn-link p-0" (click)="cargarCursos()">Reintentar</button>
             </output>
             <div *ngIf="!cargandoCursos && !errorCursos && cursos.length === 0" class="sin-resultados">Sin cursos destacados por ahora.</div>
@@ -32,8 +32,8 @@
             <div>
                 <h2>Opiniones</h2>
             </div>
-            <output *ngIf="cargandoOpiniones" class="sin-resultados">Cargando…</output>
-            <output *ngIf="!cargandoOpiniones && errorOpiniones" class="sin-resultados">No se han podido cargar las opiniones.
+            <output *ngIf="cargandoOpiniones" class="status-bloque sin-resultados">Cargando…</output>
+            <output *ngIf="!cargandoOpiniones && errorOpiniones" class="status-bloque sin-resultados">No se han podido cargar las opiniones.
                 <button type="button" class="btn btn-link p-0" (click)="cargarOpiniones()">Reintentar</button>
             </output>
             <div *ngIf="!cargandoOpiniones && !errorOpiniones && opiniones.length === 0" class="sin-resultados">Sin opiniones por ahora.</div>
@@ -57,8 +57,8 @@
             <div>
                 <h2>Últimas actualizaciones</h2>
             </div>
-            <output *ngIf="cargandoActualizaciones" class="sin-resultados">Cargando…</output>
-            <output *ngIf="!cargandoActualizaciones && errorActualizaciones" class="sin-resultados">No se han podido cargar las actualizaciones.
+            <output *ngIf="cargandoActualizaciones" class="status-bloque sin-resultados">Cargando…</output>
+            <output *ngIf="!cargandoActualizaciones && errorActualizaciones" class="status-bloque sin-resultados">No se han podido cargar las actualizaciones.
                 <button type="button" class="btn btn-link p-0" (click)="cargarActualizaciones()">Reintentar</button>
             </output>
             <div *ngIf="!cargandoActualizaciones && !errorActualizaciones && actualizaciones.length === 0" class="sin-resultados">Sin actualizaciones recientes.</div>

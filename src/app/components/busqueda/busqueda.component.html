@@ -1,7 +1,7 @@
 <div class="container pagina-datos">
     <h1>Búsqueda de nuestros cursos: <span class="destacar-palabra">{{query_string}}</span></h1>
-        <output *ngIf="cargando" class="sin-resultados">Cargando…</output>
-        <output *ngIf="!cargando && error" class="sin-resultados">
+        <output *ngIf="cargando" class="status-bloque sin-resultados">Cargando…</output>
+        <output *ngIf="!cargando && error" class="status-bloque sin-resultados">
             No se ha podido completar la búsqueda.
             <p>
                 <a [routerLink]="['/home']">Volver al inicio</a>

@@ -362,7 +362,7 @@ input {
 .service-item,
 .listado-categorias,
 .curso-carrito,
-.detalle_opinion {
+.ugc-bloque {
   min-width: 0;
 }
 
@@ -385,7 +385,6 @@ input {
 
 /* output (estado anunciado) en bloque para los bloques sin-resultados. */
 
-output.sin-resultados,
-output.status-bloque {
+.status-bloque {
   display: block;
 }
