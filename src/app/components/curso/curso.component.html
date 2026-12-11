@@ -1,7 +1,7 @@
 <div class="container pagina-datos">
     <h1>{{ curso?.titulo || 'Curso' }}</h1>
     <!-- F2.8: carga anunciada con role=status; el error ya no deja la página colgada de "Cargando" -->
-    <p *ngIf="!curso?.titulo && !error" role="status" class="sin-resultados">Cargando…</p>
+    <output *ngIf="!curso?.titulo && !error" class="sin-resultados">Cargando…</output>
     <p *ngIf="error" class="sin-resultados">No se ha podido cargar el curso.
         <a [routerLink]="['/home']">Volver al inicio</a>
     </p>

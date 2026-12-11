@@ -4,8 +4,8 @@
         <div *ngIf="alumno" class="datos-alumno">
             {{ alumno.nombre }} {{ alumno.apellidos }}
         </div>
-        <p *ngIf="cargando" role="status" class="sin-resultados">Cargando…</p>
-        <p *ngIf="error" role="status" class="sin-resultados">No se ha podido cargar la opinión.</p>
+        <output *ngIf="cargando" class="sin-resultados">Cargando…</output>
+        <output *ngIf="error" class="sin-resultados">No se ha podido cargar la opinión.</output>
         <div class="info-valoracion" *ngIf="valoracion">
             Valoración <span class="valoracion-puntos">{{valoracion.puntuacion}}/5</span> / Fecha <span class="fecha">{{ valoracion.fecha | formatoFecha }}</span>
             

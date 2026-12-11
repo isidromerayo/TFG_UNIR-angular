@@ -1,9 +1,9 @@
 <div class="container pagina-datos">
     <h1>Categorías de nuestros cursos</h1>
-    <div *ngIf="cargando" class="sin-resultados" role="status">Cargando…</div>
-    <div *ngIf="!cargando && error" role="status" class="sin-resultados">No se han podido cargar las categorías.
+    <output *ngIf="cargando" class="sin-resultados">Cargando…</output>
+    <output *ngIf="!cargando && error" class="sin-resultados">No se han podido cargar las categorías.
         <button type="button" class="btn btn-link p-0" (click)="cargarCategorias()">Reintentar</button>
-    </div>
+    </output>
     <div *ngIf="!cargando && !error && categorias.length === 0" class="sin-resultados">Sin categorías por ahora.</div>
         <section class="listado-categorias" *ngFor="let categoria of categorias; let i = index; trackBy: trackById" >
             <div>

@@ -24,10 +24,10 @@
                         placeholder="ej. nombre.apellido@ejemplo.es" required spellcheck="false" autocomplete="email"
                         aria-describedby="email-error"
                         pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$" />
-                    <span *ngIf="email.errors?.['required'] && (email.touched || submitted)" id="email-error" role="alert" class="error-form">el email es
-                        obligatorio</span>
-                    <span *ngIf="email.errors?.['pattern'] && (email.touched || submitted)" id="email-error" role="alert" class="error-form">el email no tiene
-                        formato válido</span>
+                    <span *ngIf="(email.touched || submitted) && email.invalid" id="email-error" role="alert" class="error-form">
+                        <span *ngIf="email.errors?.['required']">el email es obligatorio</span>
+                        <span *ngIf="email.errors?.['pattern']">el email no tiene formato válido</span>
+                    </span>
                 </div>
                 <div class="col-md-6 form-group">
                     <label for="pass" class="label">Contraseña (*)</label>
@@ -37,12 +37,11 @@
                         required [minlength]="passwordMinLength" [maxlength]="passwordMaxLength" />
                     <small id="pass-hint" class="form-text text-muted">Entre {{ passwordMinLength }} y
                         {{ passwordMaxLength }} caracteres.</small>
-                    <span *ngIf="pass.errors?.['required'] && (pass.touched || submitted)" id="pass-error" role="alert" class="error-form">la contraseña es
-                        obligatoria</span>
-                    <span *ngIf="pass.errors?.['minlength'] && (pass.touched || submitted)" id="pass-error" role="alert" class="error-form">la contraseña debe
-                        tener al menos {{ passwordMinLength }} caracteres</span>
-                    <span *ngIf="pass.errors?.['maxlength'] && (pass.touched || submitted)" id="pass-error" role="alert" class="error-form">la contraseña no puede
-                        superar los {{ passwordMaxLength }} caracteres</span>
+                    <span *ngIf="(pass.touched || submitted) && pass.invalid" id="pass-error" role="alert" class="error-form">
+                        <span *ngIf="pass.errors?.['required']">la contraseña es obligatoria</span>
+                        <span *ngIf="pass.errors?.['minlength']">la contraseña debe tener al menos {{ passwordMinLength }} caracteres</span>
+                        <span *ngIf="pass.errors?.['maxlength']">la contraseña no puede superar los {{ passwordMaxLength }} caracteres</span>
+                    </span>
 
                 </div>
                 <div class="col-md-8 form-group info-form">

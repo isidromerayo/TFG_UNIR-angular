@@ -53,7 +53,7 @@ describe('HomeComponent', () => {
     expect(el.querySelectorAll('h1').length).toBe(1);
     expect(el.querySelector('h1')?.textContent).toContain('Encuentra tu curso');
     expect(el.querySelector('.cursos-destacados h2')?.textContent).toContain('Cursos destacados');
-    expect(el.querySelectorAll('h4').length).toBe(0);
+    expect(el.querySelectorAll('h4')).toHaveSize(0);
   });
 
   it('muestra estados vacios con role=status durante la carga (F2.13)', () => {
