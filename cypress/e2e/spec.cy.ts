@@ -48,7 +48,8 @@ describe('My First Test', () => {
     cy.wait(['@getCursosDestacados', '@getOpiniones', '@getCursosUltimas', '@getCategorias']);
 
     // Verify the page loads correctly
-    cy.get('h2').contains('Encuentra tu curso');
+    // F2.2: el titular del hero es el unico <h1> del home
+    cy.get('h1').contains('Encuentra tu curso');
   })
 })
 
@@ -135,7 +136,7 @@ describe('Routing: guard y 404 (lazy routes)', () => {
     cy.clearLocalStorage();
     cy.visit('/ruta-inexistente-404');
     cy.get('h1', { timeout: 10000 }).should('contain.text', 'Página no encontrada');
-    cy.contains('error 404');
+    cy.contains('Error 404');
   });
 });
 
