@@ -72,7 +72,7 @@ describe('SliderComponent', () => {
       expect(input.type).toBe('search');
       // F1.9: el <div class="row gy-4"> vacío del hero es markup muerto
       const deadRows = fixture.nativeElement.querySelectorAll('.hero .col-lg-6 > .row.gy-4');
-      expect(deadRows.length).toBe(0);
+      expect(deadRows).toHaveSize(0);
     });
 
     it('should navigate with special characters in query', () => {

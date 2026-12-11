@@ -50,7 +50,7 @@ describe('HomeComponent', () => {
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
     // un unico <h1> en el home: el del hero (slider); las secciones son h2
-    expect(el.querySelectorAll('h1').length).toBe(1);
+    expect(el.querySelectorAll('h1')).toHaveSize(1);
     expect(el.querySelector('h1')?.textContent).toContain('Encuentra tu curso');
     expect(el.querySelector('.cursos-destacados h2')?.textContent).toContain('Cursos destacados');
     expect(el.querySelectorAll('h4')).toHaveSize(0);
