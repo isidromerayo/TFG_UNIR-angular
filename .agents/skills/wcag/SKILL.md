@@ -443,7 +443,7 @@ test('Button is accessible', async () => {
 - [ ] Focus management for SPAs
 - [ ] Form errors accessible
 
-### Testing
+### Testing Checklist
 - [ ] axe-core in CI pipeline
 - [ ] Manual screen reader testing
 - [ ] Keyboard-only navigation tested
