@@ -70,7 +70,7 @@ describe('AuthenticationService', () => {
     it('should not store a token when the response body has none', (done) => {
       const credentials: LoginUsuario = new LoginUsuario('test@test.com', 'password123');
 
-      service.login(credentials).subscribe((auth) => {
+      service.login(credentials).subscribe((_auth) => {
         expect(localStorage.getItem(TOKEN)).toBeNull();
         done();
       });

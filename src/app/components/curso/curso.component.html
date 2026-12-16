@@ -1,11 +1,16 @@
 <div class="container pagina-datos">
-    <h1>{{ curso?.titulo || 'Cargando...' }}</h1>
-    <section class="detalle-curso">
+    <h1>{{ curso?.titulo || 'Curso' }}</h1>
+    <!-- F2.8: carga anunciada con role=status; el error ya no deja la página colgada de "Cargando" -->
+    <output *ngIf="!curso?.titulo && !error" class="status-bloque sin-resultados">Cargando…</output>
+    <p *ngIf="error" class="sin-resultados">No se ha podido cargar el curso.
+        <a [routerLink]="['/home']">Volver al inicio</a>
+    </p>
+    <section class="detalle-curso" *ngIf="curso?.titulo">
             <p>{{ curso.descripcion }}</p>
             <p class="description">Valoración: <b>{{ curso.valoracionMedia }}/5</b></p> 
-            <p class="description">Precio {{curso.precio}} </p>
-            <p class="descripcion">Creado: {{ curso.fechaCreacion }}/ actualizado: {{ curso.fechaActualizacion }}</p>
-            <p *ngIf="curso.instructor" class="info-instructor">Instructor: {{ curso.instructor.nombre }} {{ curso.instructor.apellidos }} <i>"{{ curso.instructor.descripcion}}"</i></p>
+            <p class="description">Precio {{ curso.precio | formatoMoneda }}</p>
+            <p class="descripcion">Creado: {{ curso.fechaCreacion | formatoFecha }} / actualizado: {{ curso.fechaActualizacion | formatoFecha }}</p>
+            <p *ngIf="curso.instructor" class="info-instructor">Instructor: {{ curso.instructor.nombre }} {{ curso.instructor.apellidos }} <i>“{{ curso.instructor.descripcion }}”</i></p>
             <p><button type="button" (click)="addCarritoCurso(curso)" class="btn btn-primary borrar-form">Comprar curso</button></p>
     </section>
 </div>

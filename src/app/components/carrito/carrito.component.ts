@@ -4,15 +4,16 @@ import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth.service';
 import { CarritoService } from 'src/app/services/carrito.service';
 import Swal from 'sweetalert2';
+import { FormatoMonedaPipe, FormatoFechaPipe } from 'src/app/utils/format.pipes';
 
 @Component({
     selector: 'app-carrito',
     templateUrl: './carrito.component.html',
     styleUrls: ['./carrito.component.css'],
     standalone: true,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
+
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [CommonModule, RouterModule]
+    imports: [CommonModule, RouterModule, FormatoMonedaPipe, FormatoFechaPipe]
 })
 export class CarritoComponent {
 
@@ -20,7 +21,7 @@ export class CarritoComponent {
 
   constructor(public carrito: CarritoService,private readonly servicioLogin:AuthService, private readonly route: ActivatedRoute, private readonly router: Router){
   }
-  
+
   emptyCarritoCursos():boolean {
     return this.carrito.isEmpty()
   }
@@ -29,15 +30,25 @@ export class CarritoComponent {
     return result;
   }
 
-  eliminarCurso(curso_id:number):void {
-    this.carrito.deleteCurso(curso_id)
+  // F2.12 (M8): la baja del carrito se confirma antes de mutar el store.
+  eliminarCurso(item:any):void {
+    void Swal.fire({
+      title: `¿Quitar \u201C${item.titulo}\u201D del carrito?`,
+      showCancelButton: true,
+      confirmButtonText: 'Quitar',
+      cancelButtonText: 'Cancelar'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.carrito.deleteCurso(item.id)
+      }
+    });
   }
 
   comprar() {
     if(this.servicioLogin.isLoginUser()) {
       if (this.carrito.hasItems()) {
         Swal.fire({
-          title: '¿Estas seguro de realizar la compra?',
+          title: '¿Estás seguro de realizar la compra?',
           text: "No se puede deshacer",
           icon: "question",
           showCancelButton: true,
@@ -52,16 +63,21 @@ export class CarritoComponent {
               });
             });
           }
-        }).catch((error) => {
+        }).catch((_error) => {
           // Error handling - silently fail
         });
       } else {
         void Swal.fire('Compra','El carrito está vacío');
       }
-    } 
+    }
     else {
       void Swal.fire('Compra','Debe estar logeado para realizar la compra');
       void this.router.navigate(["/acceso"])
     }
+  }
+
+  /** F5.11: *ngFor con trackBy por id (evita recrear filas en cada CD). */
+  trackById(_i: number, item: any): number | string {
+    return item?.id ?? item?.curso?.id ?? _i;
   }
 }

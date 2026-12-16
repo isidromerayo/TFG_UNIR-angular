@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
     templateUrl: './slider.component.html',
     styleUrls: ['./slider.component.css'],
     standalone: true,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
+
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule]
 })
@@ -18,6 +18,9 @@ export class SliderComponent {
   }
 
   goSearch(){
+    if (!this.query_string.trim()) {
+      return;
+    }
     void this._router.navigate(['/buscar/',this.query_string])
   }
 }

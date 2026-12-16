@@ -4,17 +4,17 @@ This is one of several implementations of the same TFG app. Siblings live in the
 (`../TFG_UNIR-backend`, `-react`, `-vue3`, `-monorepo`); cross-project conventions are in
 `../AGENTS.md`. Root-level docs live here (`DOCS_INDEX.md` indexes them; plans in `docs/plans/`).
 
-## Stack & tooling (verified 2026-09-12)
+## Stack & tooling (verified 2026-12-07)
 
-- Angular **22.2.4** + TypeScript 6.0.3; Karma/Jasmine (181 unit tests) + Cypress 16.2.1 for E2E.
+- Angular **22.2.4** + TypeScript 6.0.3; Karma/Jasmine (213 unit tests) + Cypress 16.2.1 for E2E.
 - **pnpm only, never npm.** CI runs pnpm 10 / Node 24.x.
 - ESLint 9 flat config (`eslint.config.js`, angular-eslint 22), **type-aware** since 2026-11-22
   (`recommendedTypeChecked` + `projectService`): `pnpm run lint` runs `eslint .` over the whole
   repo — including `cypress/**` and templates — so type-level findings match Codacy without
   pushing. Unsafe-* / `any` / modernization rules (`prefer-inject`, `prefer-control-flow`) are
   `warn` in app code (legacy policy above) and off in specs/cypress. No Prettier is installed.
-- SonarCloud gate: coverage ≥ 80%, branches ≥ 80%. Current: 96.98% lines / 100% branches
-  (181 tests, measured 2026-09-12).
+- SonarCloud gate: coverage ≥ 80%, branches ≥ 80%. Current: 96.83% lines / 95.16% branches
+  (213 tests, measured 2026-12-07).
 
 ## Commands
 
@@ -55,10 +55,11 @@ There is no `typecheck`/`format` script; `pnpm run build` is the gate.
 
 ## Architecture notes (not obvious from filenames)
 
-- `src/main.ts` bootstraps with `bootstrapApplication(AppComponent, { provideRouter(routes), provideHttpClient(withInterceptorsFromDi()) })`.
-  **`src/app/app.module.ts` is dead code** — nothing imports `AppModule`. Do not add
-  declarations/imports there; only the exported `routes` array in `app-routing.module.ts` is live.
-- Routes are all eager (no lazy loading). `AutenticacionGuard` protects `mis-datos` and `mis-cursos`.
+- `src/main.ts` bootstraps standalone with `bootstrapApplication(AppComponent, { providers: [provideRouter(routes), provideZoneChangeDetection({ eventCoalescing: true }), provideHttpClient(withInterceptors([authInterceptor, sesionInterceptor]))] })`.
+  There are no NgModule classes in the app shell (`app.module.ts` was removed 2026-12-07);
+  routing lives in `src/app/app.routes.ts` (plain `routes` array, no `AppRoutingModule` class).
+- All 12 routed components load lazily via `loadComponent` (one chunk per component);
+  `AutenticacionGuard` protects `mis-datos` and `mis-cursos` and stays eager.
 - Backend URL comes from `src/environments/`: `environment.ts` (dev, `http://localhost:8080/api`)
   and `environment.prod.ts` (`https://tfg-api.estilolibre.eu/api`, applied via `fileReplacements`
   in the production build). `src/app/utils/constants.ts` re-exports `API_URL = environment.apiUrl`.

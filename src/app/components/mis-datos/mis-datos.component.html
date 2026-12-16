@@ -1,9 +1,15 @@
 <div class="pagina-datos container">
     <h1>Mis datos</h1>
-    <section class="detalle-curso card">
-        <div class="perfil-datos">Nombre y apellidos</div>
-        <div>{{ usuario.fullname }}</div>
-        <div class="perfil-datos">Correo electrónico</div>
-        <div>{{ usuario.username }}</div>
-    </section>
+    <dl class="detalle-curso card" *ngIf="usuario; else sinSesion">
+        <dt class="perfil-datos">Nombre y apellidos</dt>
+        <dd>{{ usuario.fullname }}</dd>
+        <dt class="perfil-datos">Correo electrónico</dt>
+        <dd>{{ usuario.username }}</dd>
+    </dl>
+    <ng-template #sinSesion>
+        <section class="detalle-curso card">
+            <p>No has iniciado sesión.</p>
+            <a [routerLink]="['/acceso']">Accede a tu cuenta para ver tus datos</a>
+        </section>
+    </ng-template>
 </div>
