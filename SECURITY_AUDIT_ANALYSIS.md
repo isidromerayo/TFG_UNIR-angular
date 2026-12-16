@@ -534,6 +534,7 @@ la versión que prueba Angular.
 ## Iteración 2026-10-25: Dependabot dev/transitive advisories
 
 ### Contexto (2026-10-25)
+
 Dependabot abrió 19 alertas (todas *development/transitive*) sobre `pnpm-lock.yaml`:
 `@modelcontextprotocol/sdk`, `launch-editor`, `undici`, `vite`, `fast-uri`, `hono`,
 `serialize-javascript` (además de `body-parser`, `zod`, `ip-address` detectados por `pnpm audit`).
@@ -541,6 +542,7 @@ El gate duro `pnpm audit --prod` ya era 0; el objetivo es dejar también `pnpm a
 sin mergear los PRs de Dependabot (lockfile incompatible con `pnpm.overrides`).
 
 ### Cambios en `package.json` (`pnpm.overrides`) — 2026-10-25
+
 Bumps de overrides existentes + 3 nuevos:
 
 | Paquete | Antes | Después | Versión resuelta |
@@ -560,6 +562,7 @@ Bumps de overrides existentes + 3 nuevos:
 validado con `pnpm run cypress:run` (3/3 specs pasando).
 
 ### Verificación (2026-10-25)
+
 - `pnpm install` (pnpm 10.17.1) → OK, sin migración de lockfile.
 - `pnpm install --frozen-lockfile` → OK.
 - `pnpm audit --prod` → **0 vulnerabilidades**.
@@ -573,6 +576,7 @@ validado con `pnpm run cypress:run` (3/3 specs pasando).
 ## Iteración 2026-10-30: revisión completa de `pnpm.overrides`
 
 ### Contexto (2026-10-30)
+
 Tras la iteración del 25-oct, OSV publicó entre el 27 y el 29-oct nuevos advisories que afectaban a
 paquetes cuyos overrides se habían quedado en el mínimo anterior. `pnpm audit --prod` seguía en 0
 (todo es *dev/transitive*), pero `pnpm audit` completo volvió a 5 avisos (1 high, 3 moderate, 1 low).
@@ -590,6 +594,7 @@ Dependabot **no** los refleja (sigue con 0 alertas abiertas) porque no resuelve 
 | moderate | `qs` 6.16.0 | `@angular-devkit/build-angular` → `webpack-dev-server` → `express` | GHSA-6pq8-jhm2-2vcw / CVE-2026-110816 | `>=6.16.0` |
 
 ### Cambios en `package.json` (`pnpm.overrides`) — 2026-10-30
+
 Bumps para cubrir los advisories + alineación de floors que, aun resolviendo ya a versión parcheada,
 seguían declarando una versión mínima vulnerable (defensa en profundidad):
 
@@ -616,6 +621,7 @@ versiones realmente resueltas en `pnpm-lock.yaml`:
 - Ningún override queda con un floor por debajo de la versión parcheada de un advisory que le afecte.
 
 ### Verificación (2026-10-30)
+
 - `pnpm install` (pnpm 10.17.1) → OK; `pnpm install --frozen-lockfile` → OK.
 - `pnpm audit --prod` → **0 vulnerabilidades**; `pnpm audit` completo → **0 vulnerabilidades**.
 - `pnpm run lint` → OK · `pnpm run test-headless` → 181 SUCCESS · `pnpm run build` → OK.
