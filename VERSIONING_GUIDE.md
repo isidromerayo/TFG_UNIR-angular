@@ -4,7 +4,7 @@ Este documento describe el versionado del proyecto **TFG UNIR - Frontend Angular
 de release que publica la imagen en Docker Hub.
 
 ## 📊 Estado Actual
-- **Versión Actual**: `0.4.0` (definida en `package.json`; `main` queda siempre en la última
+- **Versión Actual**: `0.4.4` (definida en `package.json`; `main` queda siempre en la última
   versión publicada, sin versiones de desarrollo intermedias).
 - **Convención de Mensajes**: [Conventional Commits](https://www.conventionalcommits.org/).
 - **Versión desplegada**: la última GitHub Release se publica automáticamente en

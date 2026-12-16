@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import {  of, throwError , Observable } from 'rxjs';
 import Swal from 'sweetalert2';
 
 import { AccesoComponent } from './acceso.component';
@@ -59,7 +59,7 @@ describe('AccesoComponent', () => {
       expect(authService.login).toHaveBeenCalledWith(component.login_usuario);
       expect(component.usuario_auth).toEqual(mockUsuarioAuth);
       expect(authService.register).toHaveBeenCalledWith(mockUsuarioAuth);
-      expect(swalSpy).toHaveBeenCalledWith('Acceso', 'Logeado correctamente');
+      expect(swalSpy).toHaveBeenCalledWith('Acceso', 'Sesión iniciada correctamente');
       expect(router.navigate).toHaveBeenCalledWith(['/mis-cursos']);
     });
 
@@ -97,5 +97,29 @@ describe('AccesoComponent', () => {
         'error'
       );
     });
+  });
+
+  it('declara autocomplete y spellcheck en los campos (F3.1/F3.2)', () => {
+    const el: HTMLElement = fixture.nativeElement;
+    const email = el.querySelector('#inputEmail') as HTMLInputElement;
+    expect(email.getAttribute('autocomplete')).toBe('email');
+    expect(email.getAttribute('spellcheck')).toBe('false');
+    const pass = el.querySelector('#inputPassword') as HTMLInputElement;
+    expect(pass.getAttribute('autocomplete')).toBe('current-password');
+    expect(pass.getAttribute('aria-describedby')).toBe('login-pass-error');
+  });
+
+  it('un segundo submit durante la peticion no repite la llamada (F3.3)', () => {
+    let emitido = 0;
+    authService.login.and.callFake(() => {
+      emitido++;
+      return new Observable(() => undefined);
+    });
+
+    component.loginUsuario();
+    component.loginUsuario();
+
+    expect(emitido).toBe(1);
+    expect(component.enviando).toBeTrue();
   });
 });

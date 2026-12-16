@@ -26,7 +26,7 @@ export class AuthService {
   }
 
   getToken():string {
-    return localStorage.getItem(TOKEN) as string;
+    return localStorage.getItem(TOKEN)!;
   }
 
   getUser():any {
@@ -47,15 +47,15 @@ export class AuthService {
     localStorage.setItem('isLoggedIn','true');
     localStorage.setItem(TOKEN,auth.token);
     localStorage.setItem(USER,JSON.stringify(auth));
-    
+
   }
   isLoginUser():boolean {
     return localStorage.getItem('isLoggedIn') === 'true';
   }
 
   logout(): void {
-    localStorage.setItem('isLoggedIn','false');    
-    localStorage.removeItem(USER);    
-    localStorage.removeItem(TOKEN);    
+    localStorage.setItem('isLoggedIn','false');
+    localStorage.removeItem(USER);
+    localStorage.removeItem(TOKEN);
   }
 }
