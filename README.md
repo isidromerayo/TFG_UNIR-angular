@@ -178,7 +178,10 @@ Auditoría de seguridad multi-herramienta (diaria 2 AM UTC, push y PRs a `main`)
 
 Publica una versión del frontend bajo demanda (`workflow_dispatch`): si `package.json` no está ya en esa versión, crea la rama `release/X.Y.Z`, abre un PR y lo mergea con squash (nunca hay push directo a `main`); después crea el tag `vX.Y.Z`, publica la imagen `isidromerayo/frontend-angular-tfg:<versión>` (y `latest`) en Docker Hub y crea la GitHub Release. Requiere los secretos `RELEASE_TOKEN` (PAT con `Contents` y `Pull requests: Read and write`), `DOCKER_HUB_USERNAME` y `DOCKER_HUB_TOKEN`.
 
-El despliegue en Coolify se dispara automáticamente al publicar la release: actualiza el tag de la aplicación y lanza el deploy.
+El despliegue en Coolify se dispara automáticamente al publicar la release: el workflow
+`Deploy to Coolify` (`.github/workflows/deploy.yml`) conecta por Tailscale, actualiza el tag
+de la aplicación y lanza el deploy. Si faltan los secretos de Tailscale o Coolify, el poller
+de la LAN sigue como respaldo.
 
 ## 🐳 Imagen Docker y despliegue
 
