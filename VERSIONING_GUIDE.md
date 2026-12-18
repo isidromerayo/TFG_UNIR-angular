@@ -4,7 +4,7 @@ Este documento describe el versionado del proyecto **TFG UNIR - Frontend Angular
 de release que publica la imagen en Docker Hub.
 
 ## 📊 Estado Actual
-- **Versión Actual**: `0.4.4` (definida en `package.json`; `main` queda siempre en la última
+- **Versión Actual**: `0.4.6` (definida en `package.json`; `main` queda siempre en la última
   versión publicada, sin versiones de desarrollo intermedias).
 - **Convención de Mensajes**: [Conventional Commits](https://www.conventionalcommits.org/).
 - **Versión desplegada**: la última GitHub Release se publica automáticamente en
@@ -23,8 +23,10 @@ En GitHub Actions → **Release** → *Run workflow* con `release_version` (X.Y.
 3. Crea y empuja el tag anotado `vX.Y.Z` sobre `main`.
 4. Construye y publica `isidromerayo/frontend-angular-tfg:X.Y.Z` y `:latest` en Docker Hub.
 5. Crea la GitHub Release con notas generadas.
-6. El despliegue automático detecta la release y la publica en
-   `https://tfg-angular.estilolibre.eu`.
+6. El workflow `Deploy to Coolify` (`.github/workflows/deploy.yml`) se dispara con la release
+   publicada: conecta por Tailscale, actualiza el tag de la imagen en Coolify y lanza el
+   despliegue en `https://tfg-angular.estilolibre.eu`. Si faltan secretos, el poller de la LAN
+   queda como respaldo.
 
 También admite `dry_run` (valida, pero no hace PR, push, Docker ni release).
 
@@ -35,6 +37,15 @@ También admite `dry_run` (valida, pero no hace PR, push, Docker ni release).
 | `RELEASE_TOKEN` | PAT con `Contents: Read and write` y `Pull requests: Read and write` (crear/mergear el PR de release y crear la GitHub Release) |
 | `DOCKER_HUB_USERNAME` | Usuario de Docker Hub |
 | `DOCKER_HUB_TOKEN` | Token de Docker Hub |
+| `TS_OAUTH_CLIENT_ID` | OAuth client de Tailscale (`github-actions-coolify`) con tag `tag:ci` y scope `auth_keys: write` |
+| `TS_OAUTH_SECRET` | Secreto del OAuth client de Tailscale |
+| `COOLIFY_HOST` | IP tailnet del CT de Coolify (`100.108.41.30`) |
+| `COOLIFY_URL` | `http://100.108.41.30:8000` |
+| `COOLIFY_TOKEN` | Token API de Coolify con permisos `read`, `write` y `deploy` |
+| `COOLIFY_APP_UUID` | UUID de `tfg-angular` en Coolify (`pqu1167gmabuwntjasylsq0f`) |
+
+> Verificado el 18-dic-2026 con la release `v0.4.6`: `Release` 1m59s, `Deploy to Coolify` 72 s,
+> app `running:healthy` y `https://tfg-angular.estilolibre.eu` → HTTP 200.
 
 ---
 
