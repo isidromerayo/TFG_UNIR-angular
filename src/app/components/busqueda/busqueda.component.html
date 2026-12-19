@@ -13,15 +13,19 @@
                 <a [routerLink]="['/home']">Volver al inicio</a>
             </p>
         </div>
-        <section class="listado-categorias" *ngFor="let curso of cursos; let i = index; trackBy: trackById" >
-            <div>
-            <h2>{{ curso.titulo}}</h2>
+        <div class="row gy-4" *ngIf="cursos && cursos.length > 0">
+            <div class="col-lg-4 col-md-6" *ngFor="let curso of cursos; let i = index; trackBy: trackById">
+                <section class="ui-card listado-categorias">
+                    <h2>{{ curso.titulo }}</h2>
+                    <p class="description">{{ curso.descripcion }}</p>
+                    <p class="description ui-card-meta">
+                        <span class="ui-chip ui-chip--rating" *ngIf="curso.valoracionMedia !== undefined && curso.valoracionMedia !== null"><i class="bi bi-star-fill" aria-hidden="true"></i> Valoración media: <b>{{ curso.valoracionMedia }}/5</b></span>
+                        <span class="ui-chip ui-chip--price" *ngIf="curso.precio !== undefined && curso.precio !== null"><i class="bi bi-tag" aria-hidden="true"></i> precio: {{ curso.precio | formatoMoneda }}</span>
+                    </p>
+                    <a [routerLink]="['/curso', curso.id]" class="ui-link-arrow"><span>Detalle del curso</span><i
+                            class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                </section>
             </div>
-            <div>
-                {{ curso.descripcion }}
-                <a [routerLink]="['/curso', curso.id]" class=""><span>Detalle del curso</span><i
-                    class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </div>
-        </section>
+        </div>
    
 </div>

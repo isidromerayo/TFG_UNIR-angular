@@ -9,7 +9,7 @@
       <p class="detalle-descripcion">{{ curso.descripcion }}</p>
       <div class="detalle-meta">
         <span class="ui-chip ui-chip--rating"><i class="bi bi-star-fill" aria-hidden="true"></i> Valoración: <b>{{ curso.valoracionMedia }}/5</b></span>
-        <span class="detalle-precio">Precio {{ curso.precio | formatoMoneda }}</span>
+        <span class="ui-chip ui-chip--price"><i class="bi bi-tag" aria-hidden="true"></i> Precio {{ curso.precio | formatoMoneda }}</span>
         <span class="ui-chip ui-chip--date"><i class="bi bi-calendar3" aria-hidden="true"></i> Creado: {{ curso.fechaCreacion | formatoFecha }}</span>
         <span class="ui-chip ui-chip--date"><i class="bi bi-calendar3" aria-hidden="true"></i> actualizado: {{ curso.fechaActualizacion | formatoFecha }}</span>
       </div>

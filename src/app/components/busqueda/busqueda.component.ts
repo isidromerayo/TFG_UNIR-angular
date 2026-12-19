@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Params, Router } from '@angular/router';
 import { CursoService } from 'src/app/services/curso.service';
+import { FormatoMonedaPipe } from 'src/app/utils/format.pipes';
 
 @Component({
     selector: 'app-busqueda',
@@ -10,7 +11,7 @@ import { CursoService } from 'src/app/services/curso.service';
     standalone: true,
 
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [CommonModule, RouterModule]
+    imports: [CommonModule, RouterModule, FormatoMonedaPipe]
 })
 export class BusquedaComponent implements OnInit {
 
