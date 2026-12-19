@@ -4,7 +4,7 @@
 
         <div class="row gy-4 cursos-destacados">
             <div>
-                <h2>Cursos destacados</h2>
+                <h2 class="ui-section-title">Cursos destacados</h2>
             </div>
             <output *ngIf="cargandoCursos" class="status-bloque sin-resultados">Cargando…</output>
             <output *ngIf="!cargandoCursos && errorCursos" class="status-bloque sin-resultados">No se han podido cargar los cursos destacados.
@@ -12,11 +12,14 @@
             </output>
             <div *ngIf="!cargandoCursos && !errorCursos && cursos.length === 0" class="sin-resultados">Sin cursos destacados por ahora.</div>
             <div class="col-lg-4 col-md-6 service-item d-flex" *ngFor="let curso of cursos; trackBy: trackById">
-                <div>
+                <div class="ui-card">
                     <h3>{{curso.titulo}}</h3>
                     <p class="description">{{ curso.descripcion}}</p>
-                    <p class="description">valoración media: <b>{{ curso.valoracionMedia }}/5</b> / actualizado: {{ curso.fechaActualizacion | formatoFecha }}</p>
-                    <a [routerLink]="['/curso', curso.id]" class=""><span>Ver detalle</span><i
+                    <p class="description ui-card-meta">
+                        <span class="ui-chip">valoración media: <b>{{ curso.valoracionMedia }}/5</b></span>
+                        <span class="ui-chip">actualizado: {{ curso.fechaActualizacion | formatoFecha }}</span>
+                    </p>
+                    <a [routerLink]="['/curso', curso.id]" class="ui-link-arrow"><span>Ver detalle</span><i
                             class="bi bi-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
@@ -30,7 +33,7 @@
 
         <div class="row gy-4 cursos-opiniones">
             <div>
-                <h2>Opiniones</h2>
+                <h2 class="ui-section-title">Opiniones</h2>
             </div>
             <output *ngIf="cargandoOpiniones" class="status-bloque sin-resultados">Cargando…</output>
             <output *ngIf="!cargandoOpiniones && errorOpiniones" class="status-bloque sin-resultados">No se han podido cargar las opiniones.
@@ -38,10 +41,10 @@
             </output>
             <div *ngIf="!cargandoOpiniones && !errorOpiniones && opiniones.length === 0" class="sin-resultados">Sin opiniones por ahora.</div>
             <div class="col-lg-4 col-md-6 service-item d-flex" *ngFor="let valoracion of opiniones; trackBy: trackById">
-                <div>
-                    <p class="description">Valoración: <b>{{ valoracion.puntuacion }}/5</b></p>
+                <div class="ui-card">
+                    <p class="description ui-card-meta"><span class="ui-chip">Valoración: <b>{{ valoracion.puntuacion }}/5</b></span></p>
                     <p class="description">{{ valoracion.comentario }}</p>
-                    <a [routerLink]="['/valoracion', valoracion.id]" class=""><span>Detalle</span><i
+                    <a [routerLink]="['/valoracion', valoracion.id]" class="ui-link-arrow"><span>Detalle</span><i
                             class="bi bi-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
@@ -55,7 +58,7 @@
 
         <div class="row gy-4 cursos-actualizaciones">
             <div>
-                <h2>Últimas actualizaciones</h2>
+                <h2 class="ui-section-title">Últimas actualizaciones</h2>
             </div>
             <output *ngIf="cargandoActualizaciones" class="status-bloque sin-resultados">Cargando…</output>
             <output *ngIf="!cargandoActualizaciones && errorActualizaciones" class="status-bloque sin-resultados">No se han podido cargar las actualizaciones.
@@ -63,11 +66,11 @@
             </output>
             <div *ngIf="!cargandoActualizaciones && !errorActualizaciones && actualizaciones.length === 0" class="sin-resultados">Sin actualizaciones recientes.</div>
             <div class="col-lg-4 col-md-6 service-item d-flex" *ngFor="let actualizacion of actualizaciones; trackBy: trackById">
-                <div>
-                    <p class="description">actualizado: <b>{{ actualizacion.fechaActualizacion | formatoFecha }}</b></p>
+                <div class="ui-card">
+                    <p class="description ui-card-meta"><span class="ui-chip">actualizado: <b>{{ actualizacion.fechaActualizacion | formatoFecha }}</b></span></p>
                     <h3>{{actualizacion.titulo}} </h3>
                     <p class="description">{{  actualizacion.descripcion }}</p>
-                    <a [routerLink]="['/curso', actualizacion.id]" class=""><span>Detalle</span><i
+                    <a [routerLink]="['/curso', actualizacion.id]" class="ui-link-arrow"><span>Detalle</span><i
                             class="bi bi-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
