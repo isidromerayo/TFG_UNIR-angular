@@ -77,4 +77,17 @@ describe('ValoracionComponent', () => {
     expect(component.curso.titulo).toBe('Curso Angular');
     expect(component.error).toBeFalse();
   });
+
+  it('deja de estar cargando y marca error si las tres peticiones fallan', () => {
+    const fallo = () => throwError(() => new Error('500'));
+    mockValoracionService.getValoracionPorId.and.returnValue(fallo());
+    mockValoracionService.getValoracionPorIdCurso.and.returnValue(fallo());
+    mockValoracionService.getValoracionPorIdUsuario.and.returnValue(fallo());
+
+    component.id = 9;
+    component.cargar();
+
+    expect(component.cargando).toBeFalse();
+    expect(component.error).toBeTrue();
+  });
 });
