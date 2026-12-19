@@ -1,4 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { APP_VERSION } from '../../utils/app-version';
 
 @Component({
     selector: 'app-footer',
@@ -9,5 +10,5 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
     standalone: true
 })
 export class FooterComponent {
-
+    readonly appVersion = APP_VERSION;
 }
