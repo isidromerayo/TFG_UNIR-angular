@@ -1,16 +1,24 @@
 <div class="container pagina-datos">
-    <h1>{{ curso?.titulo || 'Curso' }}</h1>
+    <h1 class="ui-section-title">{{ curso?.titulo || 'Curso' }}</h1>
     <!-- F2.8: carga anunciada con role=status; el error ya no deja la página colgada de "Cargando" -->
     <output *ngIf="!curso?.titulo && !error" class="status-bloque sin-resultados">Cargando…</output>
     <p *ngIf="error" class="sin-resultados">No se ha podido cargar el curso.
         <a [routerLink]="['/home']">Volver al inicio</a>
     </p>
     <section class="detalle-curso" *ngIf="curso?.titulo">
-            <p>{{ curso.descripcion }}</p>
-            <p class="description">Valoración: <b>{{ curso.valoracionMedia }}/5</b></p> 
-            <p class="description">Precio {{ curso.precio | formatoMoneda }}</p>
-            <p class="descripcion">Creado: {{ curso.fechaCreacion | formatoFecha }} / actualizado: {{ curso.fechaActualizacion | formatoFecha }}</p>
-            <p *ngIf="curso.instructor" class="info-instructor">Instructor: {{ curso.instructor.nombre }} {{ curso.instructor.apellidos }} <i>“{{ curso.instructor.descripcion }}”</i></p>
-            <p><button type="button" (click)="addCarritoCurso(curso)" class="btn btn-primary borrar-form">Comprar curso</button></p>
+      <p class="detalle-descripcion">{{ curso.descripcion }}</p>
+      <div class="detalle-meta">
+        <span class="ui-chip ui-chip-rating"><i class="bi bi-star-fill" aria-hidden="true"></i> Valoración: <b>{{ curso.valoracionMedia }}/5</b></span>
+        <span class="ui-chip ui-chip-price"><i class="bi bi-tag" aria-hidden="true"></i> Precio {{ curso.precio | formatoMoneda }}</span>
+        <span class="ui-chip ui-chip-date"><i class="bi bi-calendar3" aria-hidden="true"></i> Creado: {{ curso.fechaCreacion | formatoFecha }}</span>
+        <span class="ui-chip ui-chip-date"><i class="bi bi-calendar3" aria-hidden="true"></i> actualizado: {{ curso.fechaActualizacion | formatoFecha }}</span>
+      </div>
+      <p *ngIf="curso.instructor" class="info-instructor detalle-instructor">
+        <i class="bi bi-person-circle" aria-hidden="true"></i>
+        <span><strong>Instructor:</strong> {{ curso.instructor.nombre }} {{ curso.instructor.apellidos }} <i>“{{ curso.instructor.descripcion }}”</i></span>
+      </p>
+      <div class="detalle-acciones">
+        <button type="button" (click)="addCarritoCurso(curso)" class="btn btn-primary">Comprar curso</button>
+      </div>
     </section>
 </div>
