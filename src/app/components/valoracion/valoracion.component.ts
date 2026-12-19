@@ -45,6 +45,7 @@ export class ValoracionComponent implements OnInit {
       error: (err) => {
         console.error(err)
         this.fallones += 1;
+        this.alTerminar()
       },
       complete: () => this.alTerminar()
     })
@@ -53,6 +54,7 @@ export class ValoracionComponent implements OnInit {
       error: (err) => {
         console.error(err)
         this.fallones += 1;
+        this.alTerminar()
       },
       complete: () => this.alTerminar()
     })
@@ -61,6 +63,7 @@ export class ValoracionComponent implements OnInit {
       error: (err) => {
         console.error(err)
         this.fallones += 1;
+        this.alTerminar()
       },
       complete: () => this.alTerminar()
     })

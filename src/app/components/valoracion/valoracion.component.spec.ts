@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
-import { of, Observable } from 'rxjs';
+import { of, Observable, throwError } from 'rxjs';
 
 import { ValoracionComponent } from './valoracion.component';
 import { ValoracionService } from 'src/app/services/valoracion.service';
@@ -56,5 +56,25 @@ describe('ValoracionComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('deja de estar cargando cuando una petición falla y el resto resuelve', () => {
+    mockValoracionService.getValoracionPorId.and.returnValue(of({
+      id: 9, puntuacion: 5, fecha: '2025-01-01', comentario: 'Buen curso'
+    }));
+    mockValoracionService.getValoracionPorIdCurso.and.returnValue(of({
+      id: 4, titulo: 'Curso Angular'
+    }));
+    mockValoracionService.getValoracionPorIdUsuario.and.returnValue(
+      throwError(() => new Error('500'))
+    );
+
+    component.id = 9;
+    component.cargar();
+
+    expect(component.cargando).toBeFalse();
+    expect(component.valoracion.puntuacion).toBe(5);
+    expect(component.curso.titulo).toBe('Curso Angular');
+    expect(component.error).toBeFalse();
   });
 });
