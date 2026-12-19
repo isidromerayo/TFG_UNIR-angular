@@ -392,16 +392,16 @@ input {
 
 /* ---- Identidad visual (change frontend-visual-identity-refresh) ----
    Tokens y acabados comunes a los tres frontends; el color de acento es
-   el del framework (Angular rojo #b52e31). Solo capa propia: el vendor
+   el del framework (Angular rojo rgb(181 46 49)). Solo capa propia: el vendor
    no se toca. */
 
 :root {
-  --color-accent: #b52e31;
-  --color-on-accent: #fff;
-  --color-accent-hover: #9f282b;
-  --color-accent-strong: #8a2326;
-  --color-accent-soft: #fbeaea;
-  --color-accent-soft-ink: #7a1f22;
+  --color-accent: rgb(181 46 49);
+  --color-on-accent: rgb(255 255 255);
+  --color-accent-hover: rgb(159 40 43);
+  --color-accent-strong: rgb(138 35 38);
+  --color-accent-soft: rgb(251 234 234);
+  --color-accent-soft-ink: rgb(122 31 34);
   --radius-card: 0.75rem;
   --radius-pill: 999px;
   --shadow-card: 0 2px 12px rgba(14, 29, 52, 0.08);
@@ -434,13 +434,13 @@ input {
 .navbar .get-a-quote,
 .navbar .get-a-quote:focus {
   background: var(--color-accent-strong);
-  color: #fff;
+  color: rgb(255 255 255);
 }
 
 .navbar .get-a-quote:hover,
 .navbar .get-a-quote:focus:hover {
   background: var(--color-accent-hover);
-  color: #fff;
+  color: rgb(255 255 255);
 }
 
 /* Foco de teclado y botones primarios con el acento del framework. */
@@ -529,8 +529,8 @@ button:focus-visible {
   height: 100%;
   min-width: 0;
   padding: 1.5rem;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: rgb(255 255 255);
+  border: 1px solid rgb(229 231 235);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
   transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
@@ -552,7 +552,7 @@ button:focus-visible {
 
 .ui-card .description {
   margin: 0;
-  color: #374151;
+  color: rgb(55 65 81);
   font-size: 0.9375rem;
 }
 
@@ -607,8 +607,8 @@ button:focus-visible {
 .listado-categorias {
   margin-bottom: 1rem;
   padding: 1.5rem;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: rgb(255 255 255);
+  border: 1px solid rgb(229 231 235);
   border-top: 4px solid var(--color-accent);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
@@ -646,7 +646,7 @@ button:focus-visible {
 .app-version {
   margin: 0.5rem 0 0;
   text-align: center;
-  color: #fff;
+  color: rgb(255 255 255);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.02em;
