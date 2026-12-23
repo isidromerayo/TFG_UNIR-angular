@@ -104,7 +104,7 @@ jobs:
       with:
         path: |
           ~/.cache/Cypress
-          ~/.cache/Cypress/${{ env.CYPRESS_VERSION || '15.9.0' }}
+          ~/.cache/Cypress/${{ env.CYPRESS_VERSION || '16.7.0' }}
           node_modules/.cache/Cypress
           ~/.npm-cache
         key: ${{ runner.os }}-cypress-v16-${{ hashFiles('**/pnpm-lock.yaml') }}-${{ hashFiles('**/package.json') }}
