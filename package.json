@@ -19,6 +19,7 @@
     "cypress:run:coverage": "CYPRESS_COVERAGE=true cypress run",
     "cypress:e2e:coverage": "CYPRESS_COVERAGE=true cypress run",
     "security": "./scripts/security-check.sh",
+    "security:cve-lite": "./scripts/security-cve-lite.sh",
     "security:accepted": "./scripts/check-accepted-advisories.sh",
     "security:audit": "pnpm audit",
     "security:outdated": "pnpm outdated",
