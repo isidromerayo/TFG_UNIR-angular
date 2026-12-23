@@ -6,7 +6,7 @@ This is one of several implementations of the same TFG app. Siblings live in the
 
 ## Stack & tooling (verified 2026-12-07)
 
-- Angular **22.2.4** + TypeScript 6.0.3; Karma/Jasmine (213 unit tests) + Cypress 16.2.1 for E2E.
+- Angular **22.2.4** + TypeScript 6.0.3; Karma/Jasmine (213 unit tests) + Cypress 16.7.0 for E2E.
 - **pnpm only, never npm.** CI runs pnpm 10 / Node 24.x.
 - ESLint 9 flat config (`eslint.config.js`, angular-eslint 22), **type-aware** since 2026-11-22
   (`recommendedTypeChecked` + `projectService`): `pnpm run lint` runs `eslint .` over the whole
@@ -70,6 +70,7 @@ There is no `typecheck`/`format` script; `pnpm run build` is the gate.
   `AuthService`). Services use `HttpClient` + RxJS; user-facing errors go through SweetAlert2
   (`sweetalert2` is listed in `allowedCommonJsDependencies` in `angular.json`).
 - `sweetalert2` is aligned across the three frontend applications (vue3, react, angular) with caret range (`^`) in all three `package.json` files — bump it in all three repos in the same iteration, do not update it unilaterally in this repo.
+- `cypress` is aligned across the three frontend applications (vue3, react, angular) with caret range (`^`) in all three `package.json` files — bump it in all three repos in the same iteration, do not update it unilaterally in this repo.
 - Imports are written as `src/app/...` (tsconfig has `baseUrl: ./` and **no path aliases**).
 - Coverage excludes `src/app/model/**` and `src/app/utils/constants.ts` by design
   (`angular.json` `codeCoverageExclude` + `sonar-project.properties` + `.nycrc.json`). Do not add
