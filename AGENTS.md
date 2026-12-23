@@ -29,6 +29,7 @@ pnpm run test-headless --include="**/auth.service.spec.ts"   # single spec file
 pnpm run lint              # eslint . — type-aware, whole repo incl. cypress (warnings allowed)
 pnpm run verify            # test-headless && build && tsc -p tsconfig.cypress.json --noEmit && audit --prod
 pnpm security              # multi-tool audit: scripts/security-check.sh
+pnpm security:cve-lite     # CVE Lite CLI gate (prod) + baseline + overrides locales
 pnpm run cypress:run       # E2E — requires `pnpm start` already serving :4200
 pnpm run cypress:run:coverage # E2E with coverage
 pnpm run cypress:open      # Cypress UI (e2e baseUrl = http://localhost:4200)
@@ -195,3 +196,10 @@ commit**. It enforces Conventional Commits and adds the required trailer
 - Versiones en `.sca-tools.env`; imágenes base fijadas por digest y renovadas por Dependabot (`docker`).
 - Excepciones en `.grype.yaml`, siempre registradas en `docs/security/accepted-advisories.md`.
 - Detalle: `docs/security/sca-tooling.md`.
+
+## CVE Lite CLI (OWASP)
+
+- Versión fijada en `.security-tools.env` (`CVE_LITE_VERSION=1.50.0`); job `cve-lite` en `security.yml` con `OWASP/cve-lite-cli` fijada a SHA (`v1.50.0`), SARIF a Code Scanning y comentario delta en PR.
+- `pnpm security:cve-lite` ejecuta el gate local `--prod-only --fail-on high` sobre `.cve-lite/baseline.json`, escribe `reports/cve-lite/` y audita los 61 overrides cuando hay `node_modules`.
+- Sólo se acepta un advisory **sin parche**, con `reason` + `expires` en `.cve-lite/baseline.json` y espejo en `docs/security/accepted-advisories.md`; `pnpm security:accepted` lo revisa.
+- Límites: backend fuera; hallazgos dev-only fuera del gate; higiene de overrides parcial en CI (sin `node_modules` se omiten OA004/OA006/OA008/OA009); sin modo `fix` en CI. Detalle en `docs/security/cve-lite-cli.md` y línea base en `docs/security/cve-lite-baseline.md`.

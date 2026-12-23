@@ -19,6 +19,7 @@
     "cypress:run:coverage": "CYPRESS_COVERAGE=true cypress run",
     "cypress:e2e:coverage": "CYPRESS_COVERAGE=true cypress run",
     "security": "./scripts/security-check.sh",
+    "security:cve-lite": "./scripts/security-cve-lite.sh",
     "security:accepted": "./scripts/check-accepted-advisories.sh",
     "security:audit": "pnpm audit",
     "security:outdated": "pnpm outdated",
@@ -134,12 +135,17 @@
       "glob@>=13 <14.0.6": "^14.0.6",
       "rimraf@6>glob": "^14.0.6",
       "globby": "^11.1.0",
-      "karma>minimatch": "^3.0.4"
+      "karma>minimatch": "^3.0.4",
+      "domutils": ">=4.1.2",
+      "parse5": ">=8.1.1"
     },
     "onlyBuiltDependencies": [
       "@parcel/watcher",
       "esbuild",
       "lmdb"
-    ]
+    ],
+    "patchedDependencies": {
+      "domutils@4.1.2": "patches/domutils@4.1.2.patch"
+    }
   }
 }
