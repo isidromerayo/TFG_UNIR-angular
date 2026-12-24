@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth.service';
 import { CarritoService } from 'src/app/services/carrito.service';
+import { take } from 'rxjs';
 import Swal from 'sweetalert2';
 import { FormatoMonedaPipe, FormatoFechaPipe } from 'src/app/utils/format.pipes';
 
@@ -55,11 +56,21 @@ export class CarritoComponent {
           focusCancel: true
         }).then((result) => {
           if (result.isConfirmed) {
-            this.carrito.myCart$.subscribe(cursos => {
-              this.carrito.comprarCursos(cursos).subscribe(() => {
-                this.carrito.clean();
-                void this.router.navigate(["/mis-cursos"]);
-                void Swal.fire('Compra','Procesada la compra correctamente');
+            // take(1): tras clean() el BehaviorSubject emite [] y, sin completar,
+            // relanzaría la compra en bucle indefinidamente.
+            this.carrito.myCart$.pipe(take(1)).subscribe(cursos => {
+              if (cursos.length === 0) {
+                return;
+              }
+              this.carrito.comprarCursos(cursos).subscribe({
+                next: () => {
+                  this.carrito.clean();
+                  void this.router.navigate(["/mis-cursos"]);
+                  void Swal.fire('Compra', 'Procesada la compra correctamente');
+                },
+                error: () => {
+                  void Swal.fire('Compra', 'No se ha podido procesar la compra', 'error');
+                }
               });
             });
           }

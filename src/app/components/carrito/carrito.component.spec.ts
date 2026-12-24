@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CarritoService } from '../../services/carrito.service';
 import { AuthService } from '../../services/auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { BehaviorSubject, of, throwError } from 'rxjs';
 import Swal from 'sweetalert2';
 
 import { CarritoComponent } from './carrito.component';
@@ -120,6 +120,62 @@ describe('CarritoComponent', () => {
     }));
   });
 
+  it('confirma la compra: envía los cursos, limpia el carrito, navega y avisa una sola vez', async () => {
+    const cart$ = new BehaviorSubject(mockCursos);
+    Object.defineProperty(carritoService, 'myCart$', { value: cart$, configurable: true });
+    const swalSpy = spyOn(Swal, 'fire').and.returnValues(
+      Promise.resolve({ isConfirmed: true } as any),
+      Promise.resolve({} as any)
+    );
+    authService.isLoginUser.and.returnValue(true);
+    carritoService.hasItems.and.returnValue(true);
+    carritoService.comprarCursos.and.returnValue(of({ success: true }));
+    carritoService.clean.and.callFake(() => cart$.next([]));
+
+    component.comprar();
+    await Promise.resolve();
+
+    expect(carritoService.comprarCursos).toHaveBeenCalledOnceWith(mockCursos);
+    expect(carritoService.clean).toHaveBeenCalledTimes(1);
+    expect(router.navigate).toHaveBeenCalledWith(['/mis-cursos']);
+    expect(swalSpy).toHaveBeenCalledWith('Compra', 'Procesada la compra correctamente');
+  });
+
+  it('no compra si el carrito queda vacío antes de confirmar', async () => {
+    Object.defineProperty(carritoService, 'myCart$', { value: of([]), configurable: true });
+    const swalSpy = spyOn(Swal, 'fire').and.returnValue(
+      Promise.resolve({ isConfirmed: true } as any)
+    );
+    authService.isLoginUser.and.returnValue(true);
+    carritoService.hasItems.and.returnValue(true);
+
+    component.comprar();
+    await Promise.resolve();
+
+    expect(swalSpy).toHaveBeenCalledWith(jasmine.objectContaining({ showCancelButton: true }));
+    expect(carritoService.comprarCursos).not.toHaveBeenCalled();
+    expect(carritoService.clean).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  it('si la compra falla no limpia el carrito ni navega y muestra el error', async () => {
+    const swalSpy = spyOn(Swal, 'fire').and.returnValues(
+      Promise.resolve({ isConfirmed: true } as any),
+      Promise.resolve({} as any)
+    );
+    authService.isLoginUser.and.returnValue(true);
+    carritoService.hasItems.and.returnValue(true);
+    carritoService.comprarCursos.and.returnValue(throwError(() => new Error('boom')));
+
+    component.comprar();
+    await Promise.resolve();
+
+    expect(carritoService.comprarCursos).toHaveBeenCalledOnceWith(mockCursos);
+    expect(carritoService.clean).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
+    expect(swalSpy).toHaveBeenCalledWith('Compra', 'No se ha podido procesar la compra', 'error');
+  });
+
   it('debería cancelar compra cuando usuario no confirma', () => {
     const swalSpy = spyOn(Swal, 'fire');
     authService.isLoginUser.and.returnValue(true);
@@ -136,5 +192,26 @@ describe('CarritoComponent', () => {
     
     expect(carritoService.hasItems).toHaveBeenCalled();
     expect(carritoService.comprarCursos).not.toHaveBeenCalled();
+  });
+
+  it('no compra si se cierra el diálogo de confirmación con error', async () => {
+    spyOn(Swal, 'fire').and.returnValue(Promise.reject(new Error('dialog closed')));
+    authService.isLoginUser.and.returnValue(true);
+    carritoService.hasItems.and.returnValue(true);
+
+    component.comprar();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(carritoService.comprarCursos).not.toHaveBeenCalled();
+    expect(carritoService.clean).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  it('trackById resuelve el id del curso o usa el índice como respaldo', () => {
+    expect(component.trackById(0, { id: 5 })).toBe(5);
+    expect(component.trackById(1, { curso: { id: 7 } })).toBe(7);
+    expect(component.trackById(2, {})).toBe(2);
+    expect(component.trackById(3, null)).toBe(3);
   });
 });
