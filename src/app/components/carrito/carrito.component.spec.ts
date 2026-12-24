@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CarritoService } from '../../services/carrito.service';
 import { AuthService } from '../../services/auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { BehaviorSubject, of, throwError } from 'rxjs';
 import Swal from 'sweetalert2';
 
 import { CarritoComponent } from './carrito.component';
@@ -118,6 +118,45 @@ describe('CarritoComponent', () => {
       showCancelButton: true,
       focusCancel: true
     }));
+  });
+
+  it('confirma la compra: envía los cursos, limpia el carrito, navega y avisa una sola vez', async () => {
+    const cart$ = new BehaviorSubject(mockCursos);
+    Object.defineProperty(carritoService, 'myCart$', { value: cart$, configurable: true });
+    const swalSpy = spyOn(Swal, 'fire').and.returnValues(
+      Promise.resolve({ isConfirmed: true } as any),
+      Promise.resolve({} as any)
+    );
+    authService.isLoginUser.and.returnValue(true);
+    carritoService.hasItems.and.returnValue(true);
+    carritoService.comprarCursos.and.returnValue(of({ success: true }));
+    carritoService.clean.and.callFake(() => cart$.next([]));
+
+    component.comprar();
+    await Promise.resolve();
+
+    expect(carritoService.comprarCursos).toHaveBeenCalledOnceWith(mockCursos);
+    expect(carritoService.clean).toHaveBeenCalledTimes(1);
+    expect(router.navigate).toHaveBeenCalledWith(['/mis-cursos']);
+    expect(swalSpy).toHaveBeenCalledWith('Compra', 'Procesada la compra correctamente');
+  });
+
+  it('si la compra falla no limpia el carrito ni navega y muestra el error', async () => {
+    const swalSpy = spyOn(Swal, 'fire').and.returnValues(
+      Promise.resolve({ isConfirmed: true } as any),
+      Promise.resolve({} as any)
+    );
+    authService.isLoginUser.and.returnValue(true);
+    carritoService.hasItems.and.returnValue(true);
+    carritoService.comprarCursos.and.returnValue(throwError(() => new Error('boom')));
+
+    component.comprar();
+    await Promise.resolve();
+
+    expect(carritoService.comprarCursos).toHaveBeenCalledOnceWith(mockCursos);
+    expect(carritoService.clean).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
+    expect(swalSpy).toHaveBeenCalledWith('Compra', 'No se ha podido procesar la compra', 'error');
   });
 
   it('debería cancelar compra cuando usuario no confirma', () => {

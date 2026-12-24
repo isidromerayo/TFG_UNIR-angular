@@ -184,10 +184,10 @@ describe('CarritoService', () => {
 
       const req = httpMock.expectOne(`${API_URL}/usuarios/1/misCursosComprados`);
       expect(req.request.method).toBe('POST');
-      expect(req.request.body).toEqual([
-        `${API_URL}/cursos/1`,
-        `${API_URL}/cursos/2`
-      ]);
+      expect(req.request.headers.get('Content-Type')).toBe('text/uri-list');
+      expect(req.request.body).toBe(
+        `${API_URL}/cursos/1\n${API_URL}/cursos/2`
+      );
       req.flush({ success: true });
     });
 

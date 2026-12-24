@@ -62,7 +62,9 @@ export class CarritoService {
         observer.complete();
       });
     }
-    const cursoUris = cursos.map(curso => `${API_URL}/cursos/${curso.id}`);
+    // text/uri-list real: una URI por línea. Si se envía el array, HttpClient lo
+    // serializa como JSON (["..."]) y el backend no extrae ningún id de curso.
+    const cursoUris = cursos.map(curso => `${API_URL}/cursos/${curso.id}`).join('\n');
     const headers = new HttpHeaders().set('Content-Type', 'text/uri-list');
     const userId = Number(user.id);
     return this.http.post(`${API_URL}/usuarios/${userId}/misCursosComprados`, cursoUris, { headers });
