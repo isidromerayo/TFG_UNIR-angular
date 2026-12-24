@@ -141,6 +141,23 @@ describe('CarritoComponent', () => {
     expect(swalSpy).toHaveBeenCalledWith('Compra', 'Procesada la compra correctamente');
   });
 
+  it('no compra si el carrito queda vacío antes de confirmar', async () => {
+    Object.defineProperty(carritoService, 'myCart$', { value: of([]), configurable: true });
+    const swalSpy = spyOn(Swal, 'fire').and.returnValue(
+      Promise.resolve({ isConfirmed: true } as any)
+    );
+    authService.isLoginUser.and.returnValue(true);
+    carritoService.hasItems.and.returnValue(true);
+
+    component.comprar();
+    await Promise.resolve();
+
+    expect(swalSpy).toHaveBeenCalledWith(jasmine.objectContaining({ showCancelButton: true }));
+    expect(carritoService.comprarCursos).not.toHaveBeenCalled();
+    expect(carritoService.clean).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
   it('si la compra falla no limpia el carrito ni navega y muestra el error', async () => {
     const swalSpy = spyOn(Swal, 'fire').and.returnValues(
       Promise.resolve({ isConfirmed: true } as any),
