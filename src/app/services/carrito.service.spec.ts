@@ -215,5 +215,21 @@ describe('CarritoService', () => {
         }
       );
     });
+
+    it('should propagate backend error on purchase request', (done) => {
+      const mockUser = { id: 1, usuario: 'test@test.com' };
+      spyOn(authService, 'getUser').and.returnValue(mockUser);
+
+      service.comprarCursos([mockCurso1]).subscribe({
+        next: () => fail('should have failed'),
+        error: (error: { status: number }) => {
+          expect(error.status).toBe(500);
+          done();
+        }
+      });
+
+      const req = httpMock.expectOne(`${API_URL}/usuarios/1/misCursosComprados`);
+      req.flush({ message: 'Error interno' }, { status: 500, statusText: 'Server Error' });
+    });
   });
 });

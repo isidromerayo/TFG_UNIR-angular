@@ -193,4 +193,25 @@ describe('CarritoComponent', () => {
     expect(carritoService.hasItems).toHaveBeenCalled();
     expect(carritoService.comprarCursos).not.toHaveBeenCalled();
   });
+
+  it('no compra si se cierra el diálogo de confirmación con error', async () => {
+    spyOn(Swal, 'fire').and.returnValue(Promise.reject(new Error('dialog closed')));
+    authService.isLoginUser.and.returnValue(true);
+    carritoService.hasItems.and.returnValue(true);
+
+    component.comprar();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(carritoService.comprarCursos).not.toHaveBeenCalled();
+    expect(carritoService.clean).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  it('trackById resuelve el id del curso o usa el índice como respaldo', () => {
+    expect(component.trackById(0, { id: 5 })).toBe(5);
+    expect(component.trackById(1, { curso: { id: 7 } })).toBe(7);
+    expect(component.trackById(2, {})).toBe(2);
+    expect(component.trackById(3, null)).toBe(3);
+  });
 });
