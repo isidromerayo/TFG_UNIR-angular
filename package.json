@@ -49,7 +49,7 @@
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
     "@babel/core": "7.29.17",
-    "@babel/preset-env": "7.29.17",
+    "@babel/preset-env": "7.29.20",
     "@cypress/code-coverage": "^4.1.3",
     "@istanbuljs/nyc-config-typescript": "^1.0.2",
     "@types/jasmine": "~5.1.15",
