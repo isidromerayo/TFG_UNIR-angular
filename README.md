@@ -170,7 +170,7 @@ Auditoría de seguridad multi-herramienta (diaria 2 AM UTC, push y PRs a `main`)
 2. **pnpm audit (dev warning)** - `pnpm audit --json` completo; solo advierte, ignorando los riesgos dev-only aceptados y documentados en `SECURITY_AUDIT_ANALYSIS.md`.
 3. **Outdated check** - `pnpm outdated` para detectar dependencias desactualizadas.
 4. **Snyk** (opcional vía `SNYK_TOKEN`, `--severity-threshold=high`).
-5. **OSV Scanner** (`google/osv-scanner-action/osv-scanner-action@<sha>`, serie v2.5.0) sobre `pnpm-lock.yaml`.
+5. **OSV Scanner** (`google/osv-scanner-action/osv-scanner-action@<sha>`, versión v2.8.1) sobre `pnpm-lock.yaml`.
 - Sube reportes como artifacts y crea issues/comentarios automáticos solo para **vulnerabilidades de producción** (permisos `issues: write` y `pull-requests: write`)
 - Pasos con secretos protegidos con `if: env.X != ''` (los secretos no son válidos en condiciones `if:`)
 
