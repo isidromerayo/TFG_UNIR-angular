@@ -1,6 +1,6 @@
 {
   "name": "frontend-angular",
-  "version": "0.4.9",
+  "version": "0.4.10",
   "packageManager": "pnpm@10.34.9",
   "engines": {
     "node": ">=24.23.0 <25"
@@ -138,9 +138,9 @@
       "karma>minimatch": "^3.0.4",
       "domutils": ">=4.1.2",
       "parse5": ">=8.1.1",
-        "semver": ">=7.8.6",
-        "ua-parser-js@<1": ">=0.7.42 <1",
-        "css-what": ">=8.1.0"
+      "semver": ">=7.8.6",
+      "ua-parser-js@<1": ">=0.7.42 <1",
+      "css-what": ">=8.1.0"
     },
     "onlyBuiltDependencies": [
       "@parcel/watcher",
